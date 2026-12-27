@@ -1,0 +1,1561 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src data: blob:;style-src 'unsafe-inline';script-src 'unsafe-inline';font-src data:">
+<title>图样 · 模块样式工作台</title><style>:root{--ink:#1e3446;--mut:#667a8a;--line:#dfe6eb;--bg:#f3f6f9;--sel:#e4f1fc;--blue:#186fb2;--teal:#317a76;--ui:"Segoe UI","Microsoft Yahei UI","PingFang SC",sans-serif;--code:Consolas,monospace;color-scheme:light}
+*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#cdd7e0 transparent}
+body{margin:0;color:var(--ink);font:13px/1.48 var(--ui);background:white;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:0;cursor:pointer;padding:7px 10px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:7px;background:transparent;line-height:1.45}
+button:hover:not(:disabled){background-color:#edf3f8;color:#155a8b}
+button[data-ico]:empty{padding:7px}
+button.primary{background:#195f98;color:white;padding:8px 16px}
+button.primary:hover:not(:disabled){background:#144b7a;color:white}
+button:disabled{opacity:.35;cursor:default}
+button.active,button.active:hover:not(:disabled){background:var(--sel);color:#145f98;font-weight:600}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #4697ca;outline-offset:1px}
+input,select,textarea{min-width:0;border:1px solid var(--line);border-radius:6px;padding:6px 8px;background:white}
+input[type=range]{padding:0;flex:1;accent-color:var(--blue);height:4px;cursor:pointer}
+input[type=checkbox]{accent-color:var(--blue);margin:0}
+input[type=color]{height:26px;width:29px;cursor:pointer;padding:0;border:none;background:none}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+input[type=color]::-webkit-color-swatch{border:1px solid #16273325;border-radius:5px}
+header,main{display:grid;grid-template-columns:222px minmax(0,1fr) 306px}
+header{display:flex;align-items:center;height:58px;padding:0 19px;gap:14px;border-bottom:1px solid var(--line);position:relative;z-index:6;background:white}
+.brand{font-size:19px;font-weight:700;letter-spacing:1px;display:flex;gap:7px;align-items:center;min-width:188px}
+.brand span{font:600 18px Georgia;color:#476078;letter-spacing:0}
+.headtools,.righttools,.row,.stagebar,.headrow,.seg,.flex,.colors,#hints,#tabs,.line{display:flex;align-items:center;gap:7px}
+.righttools{margin-left:auto}
+.ico{width:17px;height:17px;flex-shrink:0;vertical-align:middle}
+.muted,small,#saved{color:var(--mut);font-size:12px}
+#saved{margin-right:5px}
+i{height:17px;border-left:1px solid var(--line);margin:0 4px}
+main{height:calc(100dvh - 58px)}
+aside{background:white;min-height:0;min-width:0;overflow:auto}
+#left{border-right:1px solid var(--line);display:flex;flex-direction:column}
+.headrow{padding:12px 15px 6px 18px;font-size:14px}
+.headrow button{margin-left:auto;font-size:12px;color:var(--mut);padding:4px}
+#current{display:grid;grid-template-columns:53px 1fr 16px;gap:8px;border:1px solid var(--line);margin:0 14px 14px;padding:9px 7px;text-align:left;white-space:normal;flex-shrink:0}
+#current>span{overflow:hidden;display:grid}
+#current small,#current b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#current small{font-size:11px}
+.treehd{border-top:1px solid var(--line)}
+.search{margin:3px 14px 10px;display:flex;align-items:center;gap:5px;padding:0 9px;background:var(--bg);border-radius:6px;color:var(--mut)}
+#search{background:none;border:none;padding-left:2px;flex:1;font-size:12px}
+#tree{flex:1;overflow:auto;padding:0 9px 10px}
+.layer{display:flex;align-items:center;padding:0 6px 0 0;height:32px;border-radius:6px;cursor:pointer}
+.layer:hover{background:#f2f7fa}
+.layer.on{background:#e3f1fc;color:#185e94}
+.layer>button{padding:0;height:100%;flex:1;min-width:0;justify-content:flex-start;gap:7px;font-size:12.5px}
+.layer>button:hover:not(:disabled){color:inherit;background:transparent}
+.layer strong{font-weight:600}
+.layer .disclose{width:17px;flex:none;color:var(--mut)}
+.layer .ico{width:14px;height:14px}
+.layer .name{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.layer .bullet{height:6px;width:6px;flex-shrink:0;margin-left:auto;background:var(--blue);border-radius:50%}
+.layer .block{width:14px;height:12px;flex:none;border-radius:3px;border:1px solid}
+.bottom{margin:8px 14px 14px;color:#275e85;border:1px solid #d1e2ed;background:#f7fbfe;padding:10px}
+#center{display:grid;grid-template-rows:50px minmax(0,1fr) 34px auto;min-height:0;min-width:0;background:#f1f4f7}
+.stagebar{background:white;border-bottom:1px solid var(--line);padding:0 12px;gap:3px}
+.stagebar button{padding:6px 8px;font-size:12px}
+#palette{border:1px solid var(--line)}
+#zoom{min-width:45px;font:13px var(--code)}
+.colors{gap:0;border-radius:4px;box-shadow:inset 0 0 0 1px #23446117;overflow:hidden}
+.colors em{width:14px;height:17px;display:block}
+#pad{min-height:0;min-width:0;overflow:auto;display:flex;padding:22px 24px 10px;background-image:radial-gradient(#c8d4de99 .7px,transparent .85px);background-size:16px 16px;overscroll-behavior:contain}
+#paper{flex:none;margin:auto;box-shadow:0 6px 20px #1b354612,0 0 0 1px #2337490e;background:white}
+#paper>svg{display:block;width:100%;height:auto}
+#paper [data-hit]{cursor:pointer;outline:none}
+#paper [data-hit]:hover>.hoverline,#paper [data-hit]:focus-visible>.hoverline{opacity:.65}
+#hints{font-size:12px;color:var(--mut);padding:0 18px;justify-content:space-between;min-width:0;overflow:hidden;white-space:nowrap}
+#hints button{color:var(--blue);font-size:12px}
+#shelf{background:white;overflow:hidden;border-top:1px solid var(--line);padding:9px 18px 14px}
+#tabs{gap:5px;margin-bottom:8px}
+#tabs b{margin-right:6px}
+#tabs button{padding:5px 10px;font-size:12px}
+#variations{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.tile{flex-direction:column;background:#fafbfc;border:1px solid var(--line);border-radius:7px;font-size:12px;padding:6px 2px;gap:2px;position:relative;min-width:0}
+.tile svg{height:51px;max-width:100%}
+.tile.active{border-color:#5c9bcc;background:#f1f8fe!important}
+.tile.active:after{content:"✓";position:absolute;top:1px;right:5px;font-size:11px}
+#right{border-left:1px solid var(--line)}
+#right>section{padding:14px 16px;border-bottom:1px solid var(--line)}
+.title{display:flex;align-items:center;gap:5px;min-width:0;margin-bottom:10px;font-size:13px}
+.title b{font-size:14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.title button{padding:4px;font-size:12px;color:var(--mut)}
+.space{margin-left:auto}
+.seg{gap:2px;padding:3px;border-radius:7px;background:#eff3f6}
+.seg button{flex:1;padding:5px 7px;font-size:12px;color:#526879}
+.seg button.active,.seg button.active:hover:not(:disabled){background:white;box-shadow:0 1px 3px #1d374720;color:#165d92}
+#sample{height:99px;display:flex;align-items:center;justify-content:center;border-radius:7px;margin:11px 0 6px;background:repeating-conic-gradient(#f5f7f9 0 25%,#fcfdfe 0 50%) 0/16px 16px;border:1px solid var(--line)}
+#sample svg{height:100%;max-width:100%}
+#source{display:flex;align-items:center;justify-content:space-between;color:var(--mut);font-size:11.5px;gap:6px}
+#source span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#source button{padding:3px;font-size:12px;color:var(--blue)}
+.line{justify-content:space-between;margin-top:9px;font-size:12.5px}
+.line>span:first-child{min-width:57px;color:#486074}
+.line select,.line>input:not([type=range]){flex:1;padding:5px 6px;max-width:175px;font-size:12px}
+.line output{font:12px var(--code);min-width:33px;text-align:right}
+.colorbox{display:flex;align-items:center;gap:5px;border:1px solid var(--line);padding:3px;border-radius:6px}
+.colorbox input[type=text]{font:13px var(--code);width:61px;border:none;padding:3px 0}
+.quick{display:flex;gap:3px;margin-left:auto}
+.quick button{border-radius:4px;width:14px;height:19px;padding:0;border:1px solid #15223716}
+.quick button:hover{outline:1px solid var(--blue)}
+.check{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:12.5px}
+.flex{flex-wrap:wrap}
+.rightnote{font-size:12px;color:var(--mut);margin:7px 0 0}
+.inline{color:var(--blue);background:#f2f7fb;border:1px solid #dce9f3;font-size:12px}
+.full{width:100%;margin-top:8px}
+dialog{border:none;border-radius:14px;padding:0;width:min(740px,94vw);max-height:90dvh;color:var(--ink);box-shadow:0 16px 68px #11253738}
+dialog::backdrop{background:#132b4147}
+.dhead,.dfoot{background:white;position:sticky;z-index:3;display:flex;gap:10px;align-items:center;padding:14px 22px}
+.dhead{top:0;border-bottom:1px solid var(--line);font-size:16px}
+.dbody{padding:18px 22px 22px}
+.dbody p{margin:4px 0 14px;line-height:1.7}
+.dfoot{bottom:0;border-top:1px solid var(--line);justify-content:flex-end}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{display:flex;flex-direction:column;align-items:stretch;text-align:left;white-space:normal;border:1px solid var(--line);padding:11px 12px;gap:4px;justify-content:flex-start}
+.opt.on{border:1px solid var(--blue);background:#f4f9ff}
+.opt .colors em{height:28px;flex:1}
+.opt svg:not(.ico){width:100%;height:99px}
+.opt small{line-height:1.5}
+.dbody textarea{width:100%;resize:vertical;min-height:180px;font:13px/1.6 var(--code),var(--ui)}
+h3{font-size:14px;margin:16px 0 8px}
+h3:first-child{margin-top:0}
+code{font-family:var(--code);overflow-wrap:anywhere}
+#toast{background:#1d3b52;color:white;position:fixed;bottom:40px;left:50%;transform:translateX(-50%);box-shadow:0 4px 18px #18334b1c;border-radius:7px;padding:10px 17px;z-index:12;max-width:88vw;pointer-events:none}
+.dbody .grid .opt>svg[viewBox="0 0 254 96"]{height:73px}.libpic svg{width:108px;height:60px}#toast:empty,.mobile,#mobilebar{display:none}
+body.focus aside,body.focus #shelf{display:none}
+body.focus main{grid-template-columns:1fr}
+@media(min-width:1600px){main{grid-template-columns:245px minmax(0,1fr) 338px}.brand{min-width:204px}.tile svg{height:65px}}
+@media(max-height:800px){#shelf{padding:6px 12px 10px}.tile svg{height:39px}#tabs{margin-bottom:5px}#right>section{padding:11px 14px}#sample{height:76px}}
+@media(max-width:1200px){main{grid-template-columns:194px minmax(0,1fr) 284px}.brand{min-width:155px}#hints{font-size:11px}.stagebar button{padding:6px}#shelf{padding-inline:10px}.stagebar{padding:0 6px}.quick button{width:11px}#saved,#hints span:last-child{display:none}}
+@media(max-width:1020px){main{grid-template-columns:minmax(0,1fr) 284px}.brand{min-width:0}.mobile{display:flex}#left{position:fixed;z-index:4;left:0;top:58px;bottom:0;width:238px;box-shadow:3px 0 15px #1e334328}body:not(.sidebar) #left{display:none}}
+@media(max-width:810px){main{display:block;height:calc(100dvh - 102px)}#center{height:100%}#mobilebar{display:flex;justify-content:space-around;height:44px;border-top:1px solid var(--line)}#left{bottom:44px}#right{position:fixed;right:0;top:58px;bottom:44px;width:min(320px,90vw);box-shadow:-3px 0 15px #1e334328;z-index:5}body:not(.inspector) #right{display:none}.brand span,.righttools [data-do=prompt],header .mobile{display:none}header{gap:5px;padding:0 9px}header button{font-size:12px;padding:6px}.righttools,.headtools{gap:0}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:570px){.stagebar i,.stagebar #palette .colors,.stagebar .ico:not(:only-child),header i,header .ico:not(:only-child),#tabs b,#tabs i{display:none}#tabs{gap:1px}#tabs button{padding:5px 6px}.brand{font-size:16px}.brand svg{width:24px}.primary{padding:7px 9px!important}#variations{grid-template-columns:repeat(3,minmax(0,1fr))}.stagebar{gap:0;overflow:auto}#hints{padding:0 9px}#pad{padding:9px}.grid.two{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header>
+ <div class="brand"><svg width="32" height="32" viewBox="0 0 32 32"><path fill="#1b5980" d="M2 19 16 12 30 19 30 23 16 30 2 23Z"/><path fill="#7bacc9" stroke="white" stroke-width="1.5" d="M2 14 16 7 30 14 30 18 16 25 2 18Z"/><path fill="#b3e3d4" stroke="#1b5980" stroke-width="1.4" d="M2 10 16 3 30 10 16 17Z"/></svg>图样 <span>Studio</span></div>
+ <div class="headtools"><button data-do="sidebar" class="mobile" title="图层" data-ico="layers"></button><button data-do="import" data-ico="upload">导入</button><button data-do="save" data-ico="save">保存工程</button><i></i><button title="撤销 Ctrl+Z" data-do="undo" data-ico="undo"></button><button title="重做 Ctrl+Y" data-do="redo" data-ico="redo"></button></div>
+ <div class="righttools"><span id="saved"></span><button title="使用说明" data-do="help" data-ico="help"></button><button data-do="prompt" data-ico="copy">提示词</button><button class="primary" data-do="export" data-ico="export">导出</button></div>
+</header>
+<main>
+ <aside id="left">
+ <div class="headrow"><b>样图</b><button data-do="gallery">全部样图 <span>↗</span></button></div>
+ <button id="current" data-do="gallery"></button>
+ <div class="headrow treehd"><b>图层</b><span class="muted" id="cnt"></span><button data-do="fold" title="展开或收起全部" data-ico="fold"></button></div>
+ <label class="search"><span data-ico="search"></span><input placeholder="查找模块或 ID" id="search"></label>
+ <div id="tree"></div>
+ <button class="bottom" data-do="graph" data-ico="network">接入自己的模型</button>
+ </aside>
+ <section id="center">
+  <div class="stagebar"><button id="palette" data-do="palette"></button><button data-do="global" data-ico="font" title="全图字体与画布">全图</button><div style="flex:1"></div><button data-do="compare" data-ico="compare" title="暂时隐藏本图的单独设置">对照</button><i></i><button data-do="minus" data-ico="minus" title="缩小"></button><button id="zoom" data-do="fit" title="适应窗口"></button><button data-do="plus" data-ico="plus" title="放大"></button><button data-do="focus" data-ico="focus" title="专注预览 Esc 返回"></button></div>
+  <div id="pad"><div id="paper"></div></div>
+  <div id="hints"></div>
+  <section id="shelf"><div id="tabs"></div><div id="variations"></div></section>
+ </section>
+ <aside id="right"></aside>
+</main>
+<div id="mobilebar"><button data-do="sidebar">图层</button><button data-do="inspector">样式设置</button><button data-do="palette">配色</button><button data-do="prompt">提示词</button></div>
+<dialog id="modal"></dialog><div id="toast" role="status"></div>
+<input type="file" id="load" accept=".json" hidden><input type="file" id="pic" accept="image/png,image/jpeg,image/webp" hidden>
+<script>
+'use strict';
+const palettes=[
+ [
+  "雾蓝浅杏",
+  0,
+  "#DCEBF7",
+  "#F8E7D3",
+  "#C5E4CE",
+  "#E6DCF2",
+  "#F6F9FC"
+ ],
+ [
+  "麦芽与苔",
+  0,
+  "#E0EADD",
+  "#F2DBB1",
+  "#BED7BE",
+  "#EAD8D0",
+  "#F8F9F4"
+ ],
+ [
+  "冰湖蓝",
+  0,
+  "#DCECF8",
+  "#D1E9E3",
+  "#B2D9DF",
+  "#DFDFFC",
+  "#F3F7FB"
+ ],
+ [
+  "青瓷与桃",
+  0,
+  "#D5E8E4",
+  "#F9DBCD",
+  "#B6D6D3",
+  "#E4DCEC",
+  "#F5F9F7"
+ ],
+ [
+  "鸢尾紫",
+  0,
+  "#DFE3F7",
+  "#F5DDE8",
+  "#B7DDE4",
+  "#DACBEE",
+  "#F6F5FA"
+ ],
+ [
+  "晴空珊瑚",
+  0,
+  "#CFE6FA",
+  "#F9D1C2",
+  "#AFDEDA",
+  "#E1DDF8",
+  "#F5F8FB"
+ ],
+ [
+  "竹青石墨",
+  0,
+  "#DCE5E8",
+  "#D1E6D6",
+  "#A7D4C2",
+  "#E0E5EE",
+  "#F5F7F6"
+ ],
+ [
+  "玫瑰灰",
+  0,
+  "#E9E4ED",
+  "#F5DAD9",
+  "#C5DAE4",
+  "#E0D3E6",
+  "#F9F6F8"
+ ],
+ [
+  "海盐砂金",
+  0,
+  "#D8E5ED",
+  "#F6E6BD",
+  "#C4DFE2",
+  "#E0DEEA",
+  "#F7F8F9"
+ ],
+ [
+  "青梅杏粉",
+  0,
+  "#D9EFEF",
+  "#F7DECF",
+  "#CFE5AC",
+  "#E8DEF1",
+  "#F5F9F8"
+ ],
+ [
+  "靛蓝藤黄",
+  0,
+  "#D8E1F3",
+  "#F7DAA8",
+  "#B3D4E2",
+  "#D6CCED",
+  "#F4F6F9"
+ ],
+ [
+  "铅灰单色",
+  5,
+  "#E7EAED",
+  "#D2D7DB",
+  "#CDD5DA",
+  "#DDE1E5",
+  "#F8F9FA"
+ ],
+ [
+  "孔雀橙蓝",
+  1,
+  "#98D4FE",
+  "#FFBE7A",
+  "#7BE3D1",
+  "#C8B6FC",
+  "#F1F7FD"
+ ],
+ [
+  "明黄与钴",
+  1,
+  "#AFC6FB",
+  "#FCE076",
+  "#98E5C5",
+  "#F6B2A8",
+  "#F6F8FD"
+ ],
+ [
+  "晴空西柚",
+  1,
+  "#8AD8FF",
+  "#FFAF98",
+  "#92E9C3",
+  "#DFBCFF",
+  "#F1FAFC"
+ ],
+ [
+  "朱红薄荷",
+  1,
+  "#93EAE6",
+  "#FFA083",
+  "#B9E7AB",
+  "#D4C1FF",
+  "#F1FAF8"
+ ],
+ [
+  "青金石",
+  1,
+  "#91BFF7",
+  "#FCD07E",
+  "#97E2E0",
+  "#E4BEFA",
+  "#F0F6FE"
+ ],
+ [
+  "风信子",
+  1,
+  "#BDBBFF",
+  "#FFCC8A",
+  "#83DFDC",
+  "#FDB6C9",
+  "#F6F6FE"
+ ],
+ [
+  "靛青赭金",
+  2,
+  "#B9D4EB",
+  "#EED3AE",
+  "#B6D9D8",
+  "#CFC3E3",
+  "#EFF5FA"
+ ],
+ [
+  "波罗的海",
+  2,
+  "#B8D0DC",
+  "#F3DFB6",
+  "#B7DBDF",
+  "#CEDAE7",
+  "#F3F8FA"
+ ],
+ [
+  "蓝图",
+  2,
+  "#B4CCE8",
+  "#F4DFAC",
+  "#BDD7EC",
+  "#C3C9DC",
+  "#EEF4FB"
+ ],
+ [
+  "松石珊瑚",
+  2,
+  "#B5DBDD",
+  "#F5C4B6",
+  "#B9E4DC",
+  "#C2CFE0",
+  "#EDF5F6"
+ ],
+ [
+  "深紫与冰蓝",
+  2,
+  "#C8C5DF",
+  "#F7DCB6",
+  "#C0D9EC",
+  "#D6CBEF",
+  "#F5F3FA"
+ ],
+ [
+  "航海信号",
+  2,
+  "#B2D5EA",
+  "#F8D4AC",
+  "#B5DFD9",
+  "#E0BECB",
+  "#F0F6F7"
+ ],
+ [
+  "桉叶",
+  3,
+  "#CBE0D4",
+  "#EEDDB5",
+  "#B7DACB",
+  "#DFD0C5",
+  "#F5F8F4"
+ ],
+ [
+  "竹林",
+  3,
+  "#C4DFD4",
+  "#F8E6B3",
+  "#D4E9BD",
+  "#C5D5D9",
+  "#F4F7F1"
+ ],
+ [
+  "白鹭",
+  3,
+  "#CBE6E9",
+  "#FBD4AE",
+  "#C4DADC",
+  "#EBDAC6",
+  "#F4F9FA"
+ ],
+ [
+  "山岚",
+  3,
+  "#C7D3D9",
+  "#E7D4B6",
+  "#C3D8CE",
+  "#DBD0C9",
+  "#F3F6F5"
+ ],
+ [
+  "春野",
+  3,
+  "#B7E2DC",
+  "#F7D2AE",
+  "#D9EAA8",
+  "#F6D3E1",
+  "#F6FAF3"
+ ],
+ [
+  "海草",
+  3,
+  "#B7DDD3",
+  "#FADDAD",
+  "#CCE7E6",
+  "#CFC6DD",
+  "#F1F8F5"
+ ],
+ [
+  "赭石沙岩",
+  4,
+  "#EFC6B1",
+  "#F9E2B6",
+  "#C9E0DF",
+  "#DFC2C9",
+  "#FCFAF7"
+ ],
+ [
+  "落日玫瑰",
+  4,
+  "#F7CCC8",
+  "#F8DCAA",
+  "#C4DBE0",
+  "#DCC8DD",
+  "#FCF7F5"
+ ],
+ [
+  "红土",
+  4,
+  "#DEB6B0",
+  "#F4D5AC",
+  "#B8D4D2",
+  "#D8BFC9",
+  "#F9F4F2"
+ ],
+ [
+  "金盏花",
+  4,
+  "#F4D0A3",
+  "#FFECB8",
+  "#C3D9D1",
+  "#D0C6DF",
+  "#FEF9F0"
+ ],
+ [
+  "陶瓷与铜",
+  4,
+  "#CEDEE6",
+  "#EBC1AE",
+  "#F2DDC5",
+  "#C8CFD5",
+  "#F9F7F6"
+ ],
+ [
+  "枫糖",
+  4,
+  "#EEB9AC",
+  "#F3CEAA",
+  "#C0DFDA",
+  "#C8D2EA",
+  "#FBF6F1"
+ ],
+ [
+  "蓝阶",
+  5,
+  "#D5E9FA",
+  "#B8D5EE",
+  "#9CC2E2",
+  "#D7E3EE",
+  "#F4F8FB"
+ ],
+ [
+  "褐阶",
+  5,
+  "#F2E9DD",
+  "#E6D2B8",
+  "#D8BC9F",
+  "#E2D4C5",
+  "#F9F7F4"
+ ],
+ [
+  "黑白铅印",
+  5,
+  "#FFFFFF",
+  "#ECEFF2",
+  "#D8DEE4",
+  "#E4E8EC",
+  "#F8F9FA"
+ ],
+ [
+  "灰阶强调",
+  5,
+  "#DDE0E6",
+  "#F4C97B",
+  "#C6CED7",
+  "#D3D8E0",
+  "#F7F8FA"
+ ],
+ [
+  "墨绿单色",
+  5,
+  "#E0F1EB",
+  "#C3E3D8",
+  "#A5D1C4",
+  "#D1E7E0",
+  "#F4F9F8"
+ ],
+ [
+  "深浅紫阶",
+  5,
+  "#E8E4FA",
+  "#D2CAF0",
+  "#BDB3E6",
+  "#DDD7F5",
+  "#F8F7FC"
+ ],
+ [
+  "蓝橙标记",
+  6,
+  "#C2E0F2",
+  "#FAE0A8",
+  "#BCE6DA",
+  "#EED3E2",
+  "#F4F7FA"
+ ],
+ [
+  "靛金四色",
+  6,
+  "#C5D0EC",
+  "#FFECB2",
+  "#B7E2DB",
+  "#F0C7C2",
+  "#F6F8FB"
+ ],
+ [
+  "蓝朱分界",
+  6,
+  "#C7D6EE",
+  "#F1C5B8",
+  "#CBEBF8",
+  "#F7E4BA",
+  "#F5F8FA"
+ ],
+ [
+  "紫绿配对",
+  6,
+  "#D6C8E8",
+  "#F6DFB0",
+  "#B8E5DA",
+  "#C7DFEC",
+  "#F7F7FA"
+ ],
+ [
+  "深灰柠黄",
+  6,
+  "#CFD6DC",
+  "#FFF3B0",
+  "#C3EBEB",
+  "#F6CEC1",
+  "#F3F6F6"
+ ],
+ [
+  "红蓝四分",
+  6,
+  "#C6CFE2",
+  "#F4C6BA",
+  "#C4E2E3",
+  "#F5E7B8",
+  "#F4F6F9"
+ ]
+]
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s)), copy=o=>JSON.parse(JSON.stringify(o))
+const esc=s=>String(s??'').replace(/[<>&"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const mix=(s,t,a)=>'#'+[1,3,5].map(i=>Math.round(parseInt(s.slice(i,i+2),16)*(1-a)+parseInt(t.slice(i,i+2),16)*a).toString(16).padStart(2,'0')).join('').toUpperCase()
+const clamp=(x,l,h)=>Math.min(h,Math.max(l,Number.isFinite(+x)? +x:l))
+const color=c=>typeof c==='string'&&/^#[a-f0-9]{6}$/i.test(c)
+const roles={
+ input_output:['输入与输出',2,'stack'],encoder_stage:['编码阶段',0,'prism'],decoder_stage:['解码阶段',1,'prism'],bottleneck:['瓶颈',3,'prism'],
+ conv_linear:['卷积与线性层',0,'round'],fixed_op:['固定运算',1,'round'],attention_gate:['注意力门控',3,'pill'],key_fusion:['融合层',1,'double'],
+ feature_tensor:['特征张量',2,'prism'],high_freq_feature:['高频特征',2,'grid'],low_freq_feature:['低频特征',0,'stack'],math_op:['数学运算',5,'oval'],group_zone:['模块分组',4,'round'],
+ pool:['池化',1,'round','fixed_op'],act:['激活',3,'pill','fixed_op'],norm:['归一化',2,'round','fixed_op'],vector:['通道向量',2,'beads','feature_tensor'],plane:['特征平面',2,'grid','feature_tensor'],matrix:['注意力矩阵',3,'matrix','feature_tensor'],
+ main_flow:['主干连线',0],skip_connection:['跨层连接',2],semantic_guide:['引导线',1],residual:['残差路径',3],aux_loss:['辅助损失',1],shared_weight:['共享权重',0]
+}
+const baseRole=r=>roles[r]?.[3]||r
+const edgeRoles=['main_flow','skip_connection','semantic_guide','residual','aux_loss','shared_weight']
+const fontList=['Cambria','Times New Roman','Georgia','Arial','Calibri','Segoe UI','Consolas','SimSun','Microsoft YaHei']
+const shapes={round:'圆角框',prism:'立体块',stack:'张量叠片',double:'错位双层',pill:'胶囊',bevel:'切角',hex:'六边形',grid:'网格片',matrix:'矩阵叠片',beads:'通道向量',oval:'椭圆',slant:'斜切片',rect:'直角框',ring:'双轮廓',sheet:'斜叠片',flag:'箭头块',bare:'仅文字',tube:'圆柱'}
+const zones={round:'圆角分组',rect:'直角分组',bevel:'切角分组',double:'错位双层',ring:'双轮廓',tab:'页签分组'}
+const effects={flat:'平面',rise:'悬浮',inset:'内嵌',up:'上投影',down:'下投影',relief:'浮雕',glass:'磨砂渐变',soft:'柔影',fade:'横向渐变',edge:'底边高光',halo:'柔光',fold:'折角'}
+const patterns={none:'纯色',grid:'方格',checker:'棋盘',number:'编号格',dots:'点阵',hatch:'斜线',hori:'横纹',vert:'竖纹',cross:'交叉线',stripe:'分带',plus:'十字',diag:'反斜线'}
+const lines={solid:'实线',dashed:'虚线',dotted:'点线',dashdot:'点划线',none:'无框'}
+const arrowTypes={arrow:'实心箭头',open:'开放箭头',dot:'端点',none:'无箭头'}
+const defaults=()=>({v:'tu.yang/3',theme:0,active:'sc',global:{canvas:'#FFFFFF',font:'Cambria',size:19,ink:'#20384A',width:160,formula:true,dimensions:false,print:true},roles:{},swatches:[],edits:{},custom:null})
+let S=defaults(),G,chosen=[],scope='one',compare=false,zoom=1,tab='shape',offset=0,clip=null,folded=new Set(),treeInit=true
+const primary=()=>G.items.find(n=>n.id===chosen.at(-1)),doc=()=>S.edits[S.active]||{},over=(id)=>doc().over?.[id]||{}
+function base(r){
+ const [name,idx,shape]=roles[r],p=palettes[S.theme].slice(2),f=p[idx]||'#FFFFFF'
+ if(edgeRoles.includes(r))return {stroke:r==='main_flow'?'#415667':mix(f,'#1d3346',.62),sw:1.65,line:r==='residual'?'dashed':r==='shared_weight'?'dotted':'solid',arrow:'arrow',text:S.global.ink,font:S.global.font,size:16}
+ let z=r==='group_zone'
+ return {fill:f,stroke:mix(f,'#1E3D52',z?.32:.41),text:S.global.ink,shape,effect:'flat',pattern:'none',sw:z?1.25:1.45,radius:z?18:8,depth:8,opacity:100,line:z?'dashed':'solid',font:S.global.font,size:S.global.size+(z?2:r==='math_op'?5:0),bold:z,italic:false,back:false,backShape:'round',backOpacity:100,backPattern:'none',backFill:'#F4F7FB',backStroke:'#BACAD9',pad:5,backRadius:7,backWidth:1,top:'auto',side:'auto',tint:'auto',accent:'auto',gap:12,formula:true,dims:true,align:'start',showLabel:true}
+}
+function style(n,no=false){
+ let p=palettes[S.theme].slice(2),v={}
+ if(n.tone!=null){v.fill=mix(p[n.tone],'#FFFFFF',n.wash??.58);v.stroke=mix(p[n.tone],'#233F52',.24)}
+ return {...base(n.role),...v,...n.default,...S.roles[n.role],...S.swatches.find(v=>v.kind===n.kind&&v.key===n.style_key)?.style,...((compare||no)?{}:over(n.id))}
+}
+function graph(id,name,sub,w,h){
+ let items=[],m=new Map()
+ function add(n){if(m.has(n.id))throw Error('重复 ID '+n.id);items.push(n);m.set(n.id,n);return n}
+ function zone(id,label,x,y,w,h,tone,parent='',more={}){return add({id,label,role:'group_zone',kind:'zone',x,y,w,h,tone,parent,...more})}
+ function node(id,label,role,cx,cy,w,h,parent='',more={}){return add({id,label,role,kind:'node',x:cx-w/2,y:cy-h/2,w,h,parent,...more})}
+ function link(src,dst,pts,role='main_flow',more={}){
+ let a=m.get(src),b=m.get(dst),end=(n,k)=>[n.x+k*n.w,n.y+n.h/2]
+ if(!pts){let [u,v]=end(a,1),[x,y]=end(b,0);pts=v===y?[[u,v],[x,y]]:[[u,v],[(u+x)/2,v],[(u+x)/2,y],[x,y]]}
+ return add({id:'edge.'+src+'.'+dst,role,kind:'edge',label:a.label+' → '+b.label,src,dst,pts,...more})
+ }
+ function chain(ids){ids.split(' ').forEach((id,i,ar)=>{if(i)link(ar[i-1],id)})}
+ return {id,name,sub,w,h,items,m,zone,node,link,chain,dots:[],notes:[],macro:'module_dual_branch',sample:true}
+}
+function sc(){
+ let g=graph('sc','SC-Gate','三视图空间与通道注意力',1190,686),{zone:z,node:n,link:e,chain:c}=g
+ g.formula='Y = X + DropPath(γ · (X ⊙ σ(C(X) + S(X))))'
+ g.info='SCGate3D 常规三维输入的结构示例。三路 Max 与 Avg 沿对应轴归约，C 为通道拼接。1×1、7×7 是二维卷积，A 表示补回该轴。IN 为 InstanceNorm3d(1)。全 1 空间尺寸时，代码令空间项为零。'
+ g.first='fc1'
+ z('channel','Channel attention',116,53,751,147,0,'',{default:{line:'solid'},wash:.49})
+ z('spatial','Tri-view spatial attention',116,219,751,409,2,'',{default:{line:'solid'},wash:.74})
+ n('X','X','input_output',52,423,60,89,'',{dims:'C × D × H × W',default:{size:25,italic:true}})
+ n('gap','GAP 3D','pool',205,139,102,52,'channel')
+ n('v0','z','vector',315,139,30,78,'channel',{caption:'z'})
+ n('fc1','FC₁','conv_linear',414,139,89,52,'channel',{dims:'C → r',formula:'W₁ z'})
+ n('relu','ReLU','act',548,139,101,48,'channel')
+ n('fc2','FC₂','conv_linear',679,139,88,52,'channel',{dims:'r → C',formula:'W₂ · ReLU(W₁ z)'})
+ n('c','C(X)','vector',798,139,35,78,'channel',{caption:'C(X)'})
+ c('gap v0 fc1 relu fc2 c')
+ e('X','gap',[[82,423],[97,423],[97,139],[154,139]])
+ const axes=['D','H','W'],ys=[316,436,556]
+ g.dots.push([97,423],[97,316],[97,436],[97,139],[97,556])
+ axes.forEach((a,i)=>{
+ let y=ys[i],p='view'+a,k=s=>s+a
+ z(p,['Axial','Coronal','Sagittal'][i],137,y-50,568,102,2,'spatial',{wash:.94,default:{size:16,radius:10,line:'none',showLabel:false}})
+ n(k('max'),'Max','pool',196,y-22,77,33,p,{default:{size:17},dims:a})
+ n(k('avg'),'Avg','pool',196,y+22,77,33,p,{default:{size:17},dims:a})
+ n(k('cat'),'C','math_op',269,y,32,32,p,{default:{size:18}})
+ n(k('project'),'1×1','conv_linear',344,y,78,49,p,{dims:'2C → C'})
+ n(k('leaky'),'LReLU','act',453,y,98,44,p)
+ n(k('filter'),'7×7','conv_linear',559,y,72,49,p,{dims:'C → 1',code:['conv_h','conv_w','conv_d'][i]})
+ n(k('map'),'A'+['ᴅ','ʜ','ᴡ'][i],'plane',652,y,55,58,p,{default:{size:18,shape:['grid','matrix','sheet'][i]},dims:['1×H×W','D×1×W','D×H×1'][i]})
+ for(let [op,dy] of [['max',-22],['avg',22]]){
+ e('X',k(op),[[82,423],[97,423],[97,y],[145,y],[145,y+dy],[157.5,y+dy]])
+ e(k(op),k('cat'),[[234.5,y+dy],[269,y+dy],[269,y+Math.sign(dy)*16]])}
+ g.dots.push([145,y]);c(['cat','project','leaky','filter','map'].map(k).join(' '))
+ })
+ n('sum3','+','math_op',740,436,38,38,'spatial')
+ n('in3','IN 3D','norm',813,436,72,54,'spatial',{formula:'S(X)'})
+ for(let i=0;i<3;i++){let y=ys[i];e('map'+axes[i],'sum3',i===1?null:[[679.5,y],[740,y],[740,436+Math.sign(i-1)*19]])}
+ e('sum3','in3')
+ n('cs','+','math_op',917,350,42,42)
+ n('sigmoid','σ','attention_gate',995,350,59,47,'',{default:{size:26,italic:true}})
+ n('prod','⊙','math_op',1081,350,44,44)
+ n('gamma','× γ','fixed_op',1081,434,81,48)
+ n('dp','DropPath','fixed_op',1081,518,126,50,'',{train:true})
+ n('add','+','math_op',1081,598,42,42)
+ n('out','Y','input_output',1153,598,46,64,'',{default:{size:23,italic:true}})
+ e('c','cs',[[815.5,139],[917,139],[917,329]])
+ e('in3','cs',[[849,436],[917,436],[917,371]])
+ c('cs sigmoid prod')
+ e('X','prod',[[82,423],[97,423],[97,24],[1081,24],[1081,328]])
+ e('prod','gamma',[[1081,372],[1081,410]])
+ e('gamma','dp',[[1081,458],[1081,493]])
+ e('dp','add',[[1081,543],[1081,577]])
+ e('X','add',[[82,423],[97,423],[97,658],[973,658],[973,598],[1060,598]],'residual')
+ e('add','out')
+ g.notes.push([885,420,'S(X)'],[1061,67,'X'],[640,82,'r = max(⌊C / 16⌋, 4)'],[127,298,'D'],[127,419,'H'],[127,540,'W'])
+ return g
+}
+function residual(){
+ let g=graph('res','Residual block','残差块与恒等连接',1010,377),{node:n,zone:z,link:e,chain:c}=g
+ g.first='conv1';g.formula='Y = ReLU(F(X) + X)';g.macro='module_cascade_residual'
+ n('X','X','input_output',54,235,54,86)
+ z('residual_unit','Residual mapping   F(X)',120,101,579,219,0)
+ for(let i=0;i<2;i++){
+ let box='unit'+i,x=144+i*296
+ z(box,i?'Convolution':'Feature extraction',x,161,i?230:277,124,i?1:2,'residual_unit',{default:{line:'solid',size:17}})
+ n('conv'+(i+1),'3×3','conv_linear',x+54,235,78,54,box)
+ n('bn'+i,'BN','norm',x+151+(i?20:0),235,68,50,box)}
+ n('act','ReLU','act',373,235,73,46,'unit0',{default:{size:17}})
+ n('sum','+','math_op',757,235,46,46);n('outrelu','ReLU','act',843,235,83,46)
+ n('Y','Y','input_output',949,235,62,90)
+ c('X conv1 bn0 act conv2 bn1 sum outrelu Y')
+ e('X','sum',[[81,235],[101,235],[101,49],[757,49],[757,212]],'residual')
+ g.dots.push([101,235]);return g
+}
+function qkv(){
+ let g=graph('qkv','Self-attention','缩放点积注意力',1040,514),{node:n,zone:z,link:e,chain:c}=g
+ g.first='K';g.macro='matrix_attention_flow';g.formula='Attention(Q, K, V) = softmax(QKᵀ / √dₖ) V'
+ z('project','Linear projections',128,36,305,442,0)
+ n('X','X','input_output',58,273,58,98)
+ ;['Q','K','V'].forEach((k,i)=>{
+ let y=127+i*146
+ n('proj'+k,'W'+['Q','K','V'][i],'conv_linear',212,y,92,58,'project',{default:{italic:true}})
+ n(k,k,'matrix',355,y,82,83,'project',{tone:[0,3,2][i],wash:0,default:{size:24,italic:true}})
+ e('X','proj'+k,[[87,273],[107,273],[107,y],[166,y]]);e('proj'+k,k)
+ })
+ g.dots.push([107,273])
+ z('score','Scaled dot product',463,35,419,288,3)
+ n('dot','QKᵀ','key_fusion',541,127,93,56,'score');n('scale','÷√dₖ','fixed_op',671,127,92,59,'score')
+ n('sm','Softmax','act',793,127,114,53,'score')
+ n('A','A','matrix',793,244,79,81,'score')
+ n('prod','×','math_op',793,419,46,46);n('Y','Y','input_output',961,419,75,90)
+ c('Q dot scale sm');e('K','dot',[[396,273],[541,273],[541,155]])
+ e('sm','A',[[793,153.5],[793,203.5]]);e('A','prod',[[793,284.5],[793,396]])
+ c('V prod Y');return g
+}
+function unet(){
+ let g=graph('u','U-Net','编码器与解码器示意',1112,596),{zone:z,node:n,link:e}=g
+ g.first='enc0';g.macro='unet_classic_u'
+ z('encoder','Encoder',116,30,308,414,0)
+ z('decoder','Decoder',688,30,308,414,1)
+ n('X','X','input_output',53,123,64,87);n('Y','Y','input_output',1059,123,64,87)
+ for(let i=0;i<3;i++){
+ let x=209+i*58,y=123+i*125,w=118+i*14
+ n('enc'+i,'Enc '+(i+1),'encoder_stage',x,y,w,79-i*7,'encoder')
+ n('dec'+i,'Dec '+(i+1),'decoder_stage',1112-x,y,w,79-i*7,'decoder')
+ n('cat'+i,'C','math_op',1112-x-w/2-61,y,40,40)
+ e('enc'+i,'cat'+i,null,'skip_connection');e('cat'+i,'dec'+i)
+ if(i){
+ e('enc'+(i-1),'enc'+i,[[x-58,y-125+(86-i*7)/2],[x-58,y-63],[x,y-63],[x,y-(79-i*7)/2]])
+ let a=g.m.get('cat'+(i-1))
+ e('dec'+i,'cat'+(i-1),[[1112-x,y-(79-i*7)/2],[1112-x,y-63],[a.x+20,y-63],[a.x+20,y-105]])
+ }}
+ e('X','enc0');e('dec0','Y')
+ n('bridge','Bottleneck','bottleneck',550,517,168,85)
+ e('enc2','bridge',[[325,405.5],[325,517],[466,517]])
+ e('bridge','cat2',[[634,517],[653,517],[653,393]])
+ g.info='U 形结构的折叠示意。C 表示通道拼接。跨层间的上下采样折叠进阶段连接，不代表具体层数、通道或算子。';return g
+}
+function sheet(){
+ let g=graph('sheet','组件样式库','通用角色样张',1040,730)
+ g.first='conv_linear'
+ let parts=[['stages','Network stages',['input_output','encoder_stage','bottleneck','decoder_stage']],['operators','Operators',['conv_linear','fixed_op','act','norm','pool','attention_gate','key_fusion','math_op']],['tensors','Feature representations',['feature_tensor','low_freq_feature','high_freq_feature','matrix','plane','vector']]]
+ let y=20
+ parts.forEach(([id,label,rs],i)=>{
+ let h=i?247:151
+ g.zone(id,label,24,y,992,h,i)
+ rs.forEach((r,k)=>{
+ let lb=['X','Encoder','Bridge','Decoder','Conv 3×3','Resize','SiLU','GN','Max/Avg','Gate','Fusion','+','Tensor','L','H','QKᵀ','Map','z'][[0,4,12][i]+k]
+ g.node(r,lb,r,152+k%4*244,y+91+Math.floor(k/4)*101,r==='math_op'?50:r==='vector'?153:141,59,id)
+ })
+ y+=h+22
+ })
+ return g
+}
+const builtins=[sc(),residual(),qkv(),unet(),sheet()]
+
+// Unitless geometry. All views and downloads call the same renderer.
+const measure=document.createElement('canvas').getContext('2d')
+let uid=0
+function txt(label,x,y,s,w=1e4,h=1000,anchor='middle'){
+ if(!label)return ''
+ const l=String(label).split('\n'),font=fontList.includes(s.font)?s.font:'Cambria'
+ let size=Math.min(s.size,h/l.length*.90)
+ measure.font=(s.italic?'italic ':'')+(s.bold?'bold ':'')+size+'px "'+font+'", "Microsoft YaHei", serif'
+ size=Math.max(.1,Math.min(size,size*w/Math.max(1,...l.map(t=>measure.measureText(t).width))))
+ return l.map((t,i)=>`<text x="${x}" y="${(y+(i-(l.length-1)/2)*size*1.08+.32*size).toFixed(2)}" text-anchor="${anchor}" font-family="${font}, SimSun, serif" font-size="${size.toFixed(2)}" font-weight="${s.bold?'bold':'normal'}" font-style="${s.italic?'italic':'normal'}" fill="${s.text}">${esc(t)}</text>`).join('')
+}
+function path(x,y,w,h,shape,rad=8){
+ const r=Math.min(rad,h/2,w/2),t=x+w,b=y+h,u=Math.min(w*.18,h*.28,18),h2=y+h/2
+ switch(shape){
+ case 'pill':return path(x,y,w,h,'round',Math.min(w,h)/2)
+ case 'rect':case 'prism':case 'grid':case 'matrix':return `M${x} ${y}H${t}V${b}H${x}Z`
+ case 'oval':return `M${x} ${h2}a${w/2} ${h/2} 0 1 0 ${w} 0a${w/2} ${h/2} 0 1 0 ${-w} 0Z`
+ case 'bevel':return `M${x+u} ${y}H${t-u}l${u} ${u}V${b-u}l${-u} ${u}H${x+u}l${-u} ${-u}V${y+u}Z`
+ case 'hex':return `M${x} ${h2}L${x+u} ${y}H${t-u}L${t} ${h2}L${t-u} ${b}H${x+u}Z`
+ case 'slant':case 'sheet':return `M${x} ${y+u}L${t} ${y}V${b-u}L${x} ${b}Z`
+ case 'flag':return `M${x} ${y}H${t-u}L${t} ${h2}L${t-u} ${b}H${x}Z`
+ case 'tube':return `M${x} ${y+u*.6}Q${x+w/2} ${y-u*.6} ${t} ${y+u*.6}V${b-u*.6}Q${x+w/2} ${b+u*.6} ${x} ${b-u*.6}Z`
+ default:return `M${x+r} ${y}H${t-r}q${r} 0 ${r} ${r}V${b-r}q0 ${r} ${-r} ${r}H${x+r}q${-r} 0 ${-r} ${-r}V${y+r}q0 ${-r} ${r} ${-r}Z`
+ }}
+const dash=(l)=>({dashed:'8 6',dotted:'1 5',dashdot:'9 4 2 4'}[l]||'none')
+function tilePattern(mode,x,y,w,h,g,c){
+ if(mode==='none')return ''
+ const id='pat'+(++uid)
+ let size=Math.max(4,g),d=size*2
+ const unit={grid:`<path d="M0 ${size}V0H${size}" stroke="${c}" stroke-width="1.5" fill="none"/>`,
+ dots:`<circle cx="${size/2}" cy="${size/2}" r="1.45" fill="${c}"/>`,
+ hatch:`<path d="M0 ${size}L${size} 0" stroke="${c}" stroke-width="1.2"/>`,
+ diag:`<path d="M0 0L${size} ${size}" stroke="${c}" stroke-width="1.2"/>`,
+ cross:`<path d="M0 ${size}L${size} 0M0 0L${size} ${size}" stroke="${c}" stroke-width="1.2"/>`,
+ hori:`<path d="M0 1H${size}" stroke="${c}"/>`,
+ vert:`<path d="M1 0V${size}" stroke="${c}"/>`,
+ plus:`<path d="M${size/2-2.5} ${size/2}h5M${size/2} ${size/2-2.5}v5" stroke="${c}"/>`,
+ stripe:`<path d="M0 0h${size/2}v${size}H0Z" fill="${c}"/>`,
+ checker:`<path d="M0 0h${size}v${size}H0ZM${size} ${size}h${size}v${size}H${size}Z" fill="${c}"/>`}
+ if(mode==='number'){
+ let a='',nx=Math.max(1,Math.min(16,Math.round(w/Math.max(16,g*1.5)))),ny=Math.max(1,Math.min(10,Math.round(h/Math.max(14,g*1.3))))
+ for(let i=0;i<ny;i++)for(let j=0;j<nx;j++){
+ a+=`<rect x="${x+j*w/nx}" y="${y+i*h/ny}" width="${w/nx}" height="${h/ny}" stroke="${c}" stroke-width=".8" fill="${c}" fill-opacity="${(i+j)%2*.28}"/>`
+ a+=txt(i*nx+j+1,x+(j+.5)*w/nx,y+(i+.5)*h/ny,{text:c,font:'Cambria',size:Math.min(14,g)},w/nx*.82,h/ny)}
+ return `<g opacity=".52">${a}</g>`
+ }
+ if(mode==='checker')size=d
+ return `<defs><pattern id="${id}" width="${size}" height="${size}" x="${x}" y="${y}" patternUnits="userSpaceOnUse">${unit[mode]||''}</pattern></defs><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${id})" opacity=".33"/>`
+}
+function mat(n,s){
+ if(!s.back||n.kind!=='node')return ''
+ let p=s.pad,x=n.x-p,y=n.y-p,w=n.w+2*p,h=n.h+2*p,id='mat'+(++uid)
+ let d=path(x,y,w,h,s.backShape,s.backRadius)
+ return `<g opacity="${s.backOpacity/100}"><path d="${d}" fill="${s.backFill}" stroke="${s.backStroke}" stroke-width="${s.backWidth}"/><defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs><g clip-path="url(#${id})">${tilePattern(s.backPattern,x,y,w,h,s.gap,s.backStroke)}</g></g>`
+}
+function body(n,s,pic,behind=true){
+ let {x,y,w,h}=n,shape=s.shape,fx=s.effect,zone=n.kind==='zone',draw='',f=s.fill,b=s.stroke,l=s.line==='none'?0:s.sw,rx=s.radius
+ if(zone&&!Object.hasOwn(zones,shape))shape='round'
+ let top=s.top==='auto'?mix(f,'#FFFFFF',.53):s.top,side=s.side==='auto'?mix(f,b,.49):s.side
+ let tint=s.tint==='auto'?mix(b,'#34495B',.28):s.tint,accent=s.accent==='auto'?mix(b,'#122E44',.45):s.accent
+ let depth=Math.min(s.depth,w*.27,h*.30),a=depth*.72
+ const line=`stroke="${b}" stroke-width="${l}" stroke-linejoin="round" stroke-dasharray="${dash(s.line)}"`
+ const shapePath=(d,c,attr='')=>`<path d="${d}" fill="${c}" ${attr}/>`
+ if(behind)draw+=mat(n,s)
+ let outline=path(x,y,w,h,shape,rx),prefix='',post=''
+ let v=++uid,clip='cut'+v,grad='grad'+v
+ if(['down','rise','up','soft','halo'].includes(fx)){
+ let dy=fx==='up'?-3:fx==='halo'?0:fx==='rise'?6:3,dx=fx==='rise'||fx==='halo'?0:2
+ if(['soft','halo'].includes(fx)&&!S.global.print){
+ prefix+=`<defs><filter id="blur${v}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.8"/></filter></defs>`+shapePath(outline,accent,`opacity=".38" transform="translate(${dx} ${dy})" filter="url(#blur${v})"`)
+ }else{
+ let count=['rise','soft','halo'].includes(fx)?5:2
+ for(let i=count;i>0;i--)prefix+=shapePath(outline,accent,`stroke="${accent}" stroke-width="${i*(fx==='halo'?2.5:1.25)}" opacity="${.23/count}" transform="translate(${dx} ${dy})"`)
+ }}
+ if(['prism','stack','sheet','matrix','double'].includes(shape)){
+ let steps={stack:3,sheet:3,matrix:2,double:1}[shape]
+ if(steps)for(let i=steps;i>0;i--)prefix+=shapePath(path(x+depth*i/steps,y+a*(1-i/steps),w-depth,h-a,shape,rx),i===steps?side:top,line)
+ if(shape==='prism'){
+ prefix+=shapePath(`M${x} ${y+a}l${depth} ${-a}h${w-depth}l${-depth} ${a}Z`,top,line)
+ prefix+=shapePath(`M${x+w-depth} ${y+a}l${depth} ${-a}v${h-a}l${-depth} ${a}Z`,side,line)
+ }
+ w-=depth;h-=a;y+=a
+ }
+ if(shape==='tube')post+=shapePath(path(x,y,w,Math.min(w*.18,h*.28,18)*1.2,'oval'),top,line)
+ let d=path(x,y,w,h,shape,rx)
+ let fill=f
+ if(fx==='glass'||fx==='fade'){
+ prefix+=`<defs><linearGradient id="${grad}" x2="${fx==='fade'?1:0}" y2="${fx==='fade'?0:1}"><stop stop-color="${top}"/><stop offset=".52" stop-color="${f}"/><stop offset="1" stop-color="${side}"/></linearGradient></defs>`
+ fill=`url(#${grad})`
+ }
+ if(fx==='inset'||fx==='relief'||fx==='edge'){
+ let col=fx==='relief'?'#FFFFFF':accent
+ post+=shapePath(d,'none',`stroke="${col}" stroke-width="7" opacity=".36" transform="translate(1 1)"`)
+ post+=shapePath(d,'none',`stroke="${fx==='relief'?accent:'#FFFFFF'}" stroke-width="5" opacity=".48" transform="translate(-2 -2)"`)
+ if(fx==='edge')post+=`<path d="M${x} ${y+h-2}h${w}" stroke="${accent}" stroke-width="5"/>`
+ }
+ if(fx==='fold')post+=shapePath(`M${x+w-13} ${y}l13 13h-13Z`,accent,'opacity=".63"')
+ if(shape==='ring')post+=shapePath(path(x+4,y+4,w-8,h-8,'round',Math.max(0,rx-3)),'none',line)
+ if(['grid','matrix','sheet'].includes(shape)&&!pic){
+ let m=shape==='matrix'?4:5
+ for(let i=0;i<m;i++)for(let j=0;j<m;j++){
+ let shade=(i*3+j+j*i*2)%7
+ post+=`<rect x="${x+j*w/m}" y="${y+i*h/m}" width="${w/m}" height="${h/m}" fill="${shade<2?top:side}" fill-opacity="${.18+.095*shade}" stroke="${b}" stroke-width=".64"/>`}
+ }
+ if(shape==='beads'&&!pic){
+ let vertical=h>w,m=vertical?7:10
+ for(let i=0;i<m;i++)post+=`<rect x="${x+(vertical?0:w*i/m)}" y="${y+(vertical?h*i/m:0)}" width="${vertical?w:w/m}" height="${vertical?h/m:h}" fill="${[side,f,top,b,side,top,f][i%7]}" stroke="#FFFFFF" stroke-width="1.5"/>`
+ }
+ if(shape!=='bare'||pic){
+ draw+=`<g opacity="${s.opacity/100}">${prefix}<defs><clipPath id="${clip}"><path d="${d}"/></clipPath></defs>${shapePath(d,fill)}<g clip-path="url(#${clip})">${post}${tilePattern(s.pattern,x,y,w,h,s.gap,tint)}${pic?`<image x="${x}" y="${y}" width="${w}" height="${h}" href="${pic.data}" preserveAspectRatio="xMidYMid meet"/>`:''}</g>${shapePath(d,'none',line)}</g>`
+ }
+ if(zone){
+ if(!s.showLabel)return draw
+ let cx={start:x+19,middle:x+w/2,end:x+w-19}[s.align]
+ if(shape==='tab')draw+=shapePath(path(x+10,y+6,w-20,Math.min(35,h/3),'round',6),side,'opacity=".52"')
+ return draw+txt(n.label,cx,y+Math.min(25,h*.21),s,w-40,h*.35,s.align)
+ }
+ let caption=(n.caption&&shape==='beads')||pic, display=s.showLabel&&!caption
+ let more=[s.formula&&S.global.formula&&n.inline&&n.formula,s.dims&&S.global.dimensions&&n.dims].filter(Boolean)
+ if(display){
+ let r=shape==='oval'?.70:['hex','bevel','flag','pill','tube'].includes(shape)?.76:.89
+ let titleY=y+h/2-(more.length*5)+(shape==='tube'?3:0)
+ draw+=txt(n.label,x+w/2,titleY,s,w*r,h*.76-more.length*4)
+ more.forEach((q,i)=>draw+=txt(q,x+w/2,titleY+15+i*12,{...s,size:15,bold:false},w*.92,16))
+ }else if(s.showLabel&&caption)draw+=txt(n.label,x+w/2,y+h+13,{...s,size:16,italic:true},Math.max(52,w),18)
+ return draw
+}
+function edge(n,s){
+ let d=n.pts.map(t=>t.join(',')).join(' '),id='arr'+(++uid),c=s.stroke
+ const end={open:`<path d="M1 1L9 5L1 9" fill="none" stroke="${c}" stroke-width="1.4"/>`,arrow:`<path d="M0 0L10 5L0 10Z" fill="${c}"/>`,dot:`<circle cx="5" cy="5" r="4" fill="${c}"/>`}
+ let marker=`<defs><marker id="${id}" markerWidth="9" markerHeight="9" viewBox="0 0 10 10" refX="9.6" refY="5" orient="auto" markerUnits="userSpaceOnUse">${end[s.arrow]||''}</marker></defs>`
+ return marker+`<polyline points="${d}" stroke="${c}" stroke-width="${s.sw}" stroke-dasharray="${dash(s.line)}" fill="none" marker-end="url(#${id})" stroke-linejoin="round" stroke-linecap="round"/>`+(n.note?txt(n.note,n.pts[0][0]+42,n.pts[0][1]-11,s,90,20):'')
+}
+function begin(w,h,content,extra=''){
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" ${extra}>${content}</svg>`
+}
+function attr(n){return `data-role="${esc(n.role)}" id="${{node:'n',zone:'c',edge:'e'}[n.kind]}:${esc(n.id)}" `+(n.kind==='edge'?`data-kind="${n.role}" data-pts="${n.pts.map(t=>t.join(',')).join(';')}"`:`data-bbox="${[n.x,n.y,n.w,n.h].join(',')}"`)}
+function wrapper(n,draw,live){
+ let tag=attr(n),sel='',hit=''
+ if(live){
+ tag+=` data-hit="${esc(n.id)}"`
+ let line=n.kind==='edge',d=line?('M'+n.pts.map(t=>t.join(' ')).join('L')):path(n.x-5,n.y-5,n.w+10,n.h+10,'round',8)
+ hit=`<title>${esc(n.label)} · ${esc(n.id)}</title><path d="${d}" fill="${line?'none':'transparent'}" stroke="transparent" stroke-width="${line?12:1}"/>`
+ sel=`<path pointer-events="none" d="${d}" fill="none" stroke="#167CCD" vector-effect="non-scaling-stroke" class="hoverline" stroke-width="${line?5:1.35}" opacity="${chosen.includes(n.id)&&!compare?(line?.32:1):0}" ${line?'':'stroke-dasharray="4 2"'}/>`
+ }
+ return `<g ${tag}>${hit}${draw}${sel}</g>`
+}
+function draw(g=G,live=false,thumb=false){
+ let prevUid=uid;if(!live&&!thumb)uid=1000000000
+ let fr=!!(g.formula&&S.global.formula),h=g.h+(fr?44:0),p=S.global
+ let content=`<rect width="${g.w}" height="${h}" fill="${p.canvas}"/>`
+ for(let k of ['zone','edge','node']){
+ for(let n of g.items.filter(n=>n.kind===k)){
+ let s=style(n,thumb||g!==G),pic=thumb||g!==G?null:doc().assets?.[n.id]
+ let a=k==='edge'?edge(n,s):body(n,s,pic,false)
+ content+=thumb?a:wrapper(n,a,live)
+ }
+ if(k==='zone')for(let n of g.items.filter(q=>q.kind==='node'))content+=mat(n,style(n,thumb||g!==G))
+ if(k==='edge')for(let [x,y] of g.dots)content+=`<circle cx="${x}" cy="${y}" r="3.3" fill="${style({role:'main_flow'}).stroke}"/>`
+ }
+ let note={text:p.ink,font:p.font,italic:true,size:18}
+ for(let [x,y,t] of g.notes)if(p.formula||!t.includes('='))content+=`<g id="t:${x}-${y}" pointer-events="none">${txt(t,x,y,note)}</g>`
+ if(fr)content+='<g id="t:formula">'+txt(g.formula,g.w/2,g.h+13,{...note,size:p.size+3},g.w-65,34)+'</g>'
+ let opts=thumb||live?'':`width="${p.width}mm" height="${(p.width*h/g.w).toFixed(3)}mm"`
+ if(!live&&!thumb)uid=prevUid;return begin(g.w,h,content,opts)
+}
+function sample(n,s,big=false,mini=false,exact=false){
+ let w=big?254:132,h=big?96:64,k=n.kind
+ if(k==='edge')return begin(w,h,edge({pts:[[12,h*.74],[w*.47,h*.74],[w*.47,h*.3],[w-12,h*.3]]},s))
+ let q=big?75:46,r=big?213:101
+ if(exact){
+ let scale=Math.min((w-30)/n.w,(h-24)/n.h,1.5)
+ q=n.h*scale;r=n.w*scale
+ }
+ if(!exact&&k==='node'&&['oval','matrix','grid','tube','sheet'].includes(s.shape))r=q*1.22
+ let label=mini?'':(s.shape==='beads'&&!exact?'':n.label)
+ let m={...n,label,x:(w-r)/2,y:(h-q)/2,w:r,h:q,caption:null,inline:false}
+ let a=body(m,{...s,size:big?s.size:Math.min(17,s.size),showLabel:!mini&&(exact?s.showLabel:true)},exact?doc().assets?.[n.id]:null)
+ if(k==='zone'&&(!exact||!s.showLabel))for(let i=0;i<2;i++)a+=shapePathSmall(m.x+r*(.12+i*.44),m.y+q*.55,r*.32,q*.28,s.stroke)
+ return begin(w,h,a)
+}
+function shapePathSmall(x,y,w,h,c){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="white" stroke="${c}"/>`}
+
+const icons={
+ upload:'M4 14v5h16v-5 M12 15V3m-5 5 5-5 5 5',export:'M4 14v5h16v-5M12 3v12m-5-5 5 5 5-5',save:'M4 3h13l4 4v14H3V3ZM7 3v6h9V3M7 21v-8h10v8',
+ undo:'M9 5 3 11l6 6M3 11h12q6 0 6 7',redo:'M15 5l6 6-6 6M21 11H9q-6 0-6 7',help:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M9 9a3 3 0 1 1 4 3q-1 0-1 2m0 3h.01',
+ copy:'M8 8h12v13H8zM4 16H3V3h12v1',search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0m-2 5 6 6',
+ fold:'M7 10l5-5 5 5M7 14l5 5 5-5',network:'M8 2h8v6H8ZM2 16h7v6H2ZM15 16h7v6h-7ZM12 8v4M5 16v-4h14v4',font:'M3 18 9 4l6 14M5 14h8M21 18V11a4 4 0 1 0 0 5',
+ compare:'M10 4H3v16h7M14 4h7v16h-7M12 2v20',minus:'M5 12h14',plus:'M5 12h14M12 5v14',focus:'M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6',close:'M5 5l14 14M19 5 5 19',
+ layers:'M2 8 12 3l10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5',down:'M6 9l6 6 6-6',next:'m9 6 6 6-6 6',prev:'m15 6-6 6 6 6',arrow:'M2 12h20m-7-7 7 7-7 7',reset:'M4 5v6h6M4 11a8 8 0 1 1 1 5',check:'m4 12 5 5 11-11'
+}
+const ico=k=>`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[k]}"/></svg>`
+const button=(op,label='',cls='',title='')=>`<button class="${cls}" data-do="${esc(op)}" title="${esc(title)}">${label}</button>`
+const range=(l,k,v,min,max,step=1)=>`<label class="line"><span>${l}</span><input data-key="${k}" type="range" min="${min}" max="${max}" step="${step}" value="${v}"><output>${v}</output></label>`
+const select=(l,k,v,ls)=>`<label class="line"><span>${l}</span><select data-key="${k}">${Object.entries(ls).map(([a,b])=>`<option value="${a}" ${a===v?'selected':''}>${b}</option>`).join('')}</select></label>`
+const check=(l,k,v)=>`<label class="check"><input type="checkbox" data-key="${k}" ${v?'checked':''}>${l}</label>`
+const strip=p=>`<span class="colors">${p.slice(2).map(c=>`<em style="background:${c}"></em>`).join('')}</span>`
+const swatch=(l,k,v,reset=false)=>`<div class="line"><span>${l}</span><div class="quick">${palettes[S.theme].slice(2).map(c=>`<button data-do="color:${k}:${c}" style="background:${c}" title="${l} ${c}"></button>`).join('')}</div><div class="colorbox"><input aria-label="${l}" type="color" data-key="${k}" value="${v}"><input type="text" aria-label="${l} HEX" data-key="${k}" value="${v}" maxlength="7"></div>${reset?button('auto:'+k,ico('reset'),'','跟随实体色'):''}</div>`
+let undo=[],redo=[],timer,msgTimer,saving=false,sequence='',last=0,selectedGraph='',viewId='',filter='',vsize=6
+function toast(t){$('#toast').textContent=t;clearTimeout(msgTimer);msgTimer=setTimeout(()=>$('#toast').textContent='',3000)}
+function saveLocal(){
+ clearTimeout(timer);$('#saved').textContent='保存中…'
+ timer=setTimeout(()=>{
+ try{localStorage.setItem('tuyang.style.v3',JSON.stringify(S));$('#saved').textContent='已存到本机'}
+ catch{$('#saved').textContent='请保存工程';toast('浏览器存储不足，请手动保存工程 JSON。')}
+ },250)
+}
+function remember(key=''){
+ if(!key||sequence!==key||Date.now()-last>650){
+ undo.push(JSON.stringify(S))
+ if(undo.length>45||undo.reduce((a,v)=>a+v.length,0)>25000000)undo.shift()
+ }
+ last=Date.now();sequence=key;redo=[];compare=false;saveLocal()
+}
+function goUndo(back){
+ let src=back?undo:redo,dst=back?redo:undo;if(!src.length)return
+ dst.push(JSON.stringify(S));S=JSON.parse(src.pop());sequence='';compare=false;loadG();refresh();saveLocal()
+}
+function loadG(){
+ G=builtins.find(g=>g.id===S.active)||adapt(S.custom)
+ if(G.id!==viewId||!primary()){viewId=G.id;chosen=[G.first];zoom=1;scope='one';tab='shape';offset=0;$('#search').value='';folded=new Set(G.items.filter(n=>n.kind==='zone'&&n.parent).map(n=>n.id));folded.add('$links')}
+}
+function ownDoc(){
+ S.edits[S.active]??={over:{},assets:{}}
+ return doc()
+}
+function edit(patch,key=''){
+ remember(key)
+ const n=primary()
+ if(scope==='role'){
+ S.roles[n.role]={...S.roles[n.role],...patch}
+ // Explicit edits stay ahead of defaults for other instances.
+ }
+ else for(let id of chosen)ownDoc().over[id]={...over(id),...patch}
+}
+function pick(id,multi=false){
+ let n=G.m.get(id);if(!n)return
+ if(!multi||primary().kind!==n.kind)chosen=[id]
+ else if(!chosen.includes(id))chosen.push(id)
+ else if(chosen.length>1)chosen=chosen.filter(c=>c!==id)
+ let p=n;while(p.parent){folded.delete(p.parent);p=G.m.get(p.parent)}
+ if(n.kind==='edge')folded.delete('$links')
+ scope='one';offset=0;compare=false;sequence=''
+ if(n.kind==='edge')tab='line';else if(tab==='line')tab='shape'
+ refresh(true);[...$$('#tree .on')].at(-1)?.scrollIntoView({block:'nearest'})
+}
+function renderTree(){
+ let q=$('#search').value.toLowerCase().trim(),nodes=G.items.filter(n=>n.kind!=='edge'),edges=G.items.filter(n=>n.kind==='edge')
+ const layer=(id,l,level,group,n)=>{
+ let v=n?style(n):{},on=chosen.includes(id),isEdge=n?.kind==='edge'
+ let ic=group?ico(id==='$links'?'arrow':'layers'):isEdge?ico('arrow'):`<span class="block" style="background:${v.fill};border-color:${v.stroke}"></span>`
+ return `<div class="layer ${on?'on':''}" style="padding-left:${Math.min(level,5)*12}px" title="${esc(l+' · '+id)}">${group?button('toggle:'+id,ico(folded.has(id)?'next':'down'),'disclose','折叠或展开'):'<span class="disclose"></span>'}<button data-${id==='$links'?'do="toggle:$links"':'pick="'+esc(id)+'"'}>${ic}<span class="name">${group?'<strong>'+esc(l)+'</strong>':esc(l)}</span>${Object.keys(over(id)).length?'<span class="bullet"></span>':''}</button></div>`
+ }
+ function folder(p='',depth=0){return nodes.filter(n=>(n.parent||'')===p).map(n=>layer(n.id,n.label,depth,n.kind==='zone',n)+(n.kind==='zone'&&!folded.has(n.id)?folder(n.id,depth+1):'')).join('')}
+ let html=q?G.items.filter(n=>[n.label,n.id,roles[n.role][0]].join(' ').toLowerCase().includes(q)).map(n=>layer(n.id,n.label,0,false,n)).join(''):folder()+(edges.length?layer('$links','连接线 · '+edges.length,0,true)+(folded.has('$links')?'':edges.map(n=>layer(n.id,n.label,1,false,n)).join('')):'')
+ $('#tree').innerHTML=html||'<small>未找到匹配图层</small>'
+ $('#cnt').textContent=nodes.length
+}
+function renderPaper(){
+ let paper=$('#paper')
+ paper.innerHTML=draw(G,true)
+ sizePaper()
+ const n=primary(),total=Object.keys(doc().over||{}).length
+ const f=Math.min(...[...paper.querySelectorAll('text')].map(t=>+t.getAttribute('font-size')),99)*S.global.width*72/(25.4*G.w)
+ $('#hints').innerHTML=`<span>${compare?'对照中 · 已隐藏本图单独样式':G.card?'组件清单 · 不推测连线':'单击选中 · Shift 多选'}　${total?'已单设 '+total+' 处':''}</span><span>${G.sample?'结构示例':G.card?'未提供坐标':'导入结构'}　${S.global.width} mm　最小字 ${f.toFixed(1)} pt${f<5?' · 偏小':''}</span>`
+ $('[data-do=compare]').classList.toggle('active',compare)
+}
+function sizePaper(){
+ let p=$('#pad'),paper=$('#paper'),svg=paper.firstElementChild
+ if(!svg)return
+ let ar=svg.viewBox.baseVal.width/svg.viewBox.baseVal.height
+ paper.style.width=Math.round(Math.min(p.clientWidth-(innerWidth<=570?22:52),(p.clientHeight-38)*ar)*zoom)+'px'
+ $('#zoom').textContent=Math.round(zoom*100)+'%'
+}
+function tabs(){
+ let n=primary()
+ return n.kind==='edge'?{line:'线型',arrow:'端点'}:{shape:'外形',effect:'材质',pattern:'底纹'}
+}
+function shelf(){
+ let n=primary(),ts=tabs(),s=style(n,scope==='role')
+ if(!(tab in ts)){tab=Object.keys(ts)[0];offset=0}
+ let list=Object.entries(({shape:n.kind==='zone'?zones:shapes,effect:effects,pattern:patterns,line:{...lines,none:undefined},arrow:arrowTypes})[tab]).filter(([a,b])=>b)
+ if(offset>=list.length)offset=0
+ $('#tabs').innerHTML=`<b>样式试选</b>${Object.entries(ts).map(([k,l])=>button('tab:'+k,l,k===tab?'active':'')).join('')}<span class="space"></span>${list.length>vsize?button('prev',ico('prev'),'','上一组')+'<small>'+ (offset/vsize+1)+' / '+Math.ceil(list.length/vsize)+'</small>'+button('next',ico('next'),'','下一组'):''}${button('all','全部 '+list.length,'inline')}`
+ $('#variations').innerHTML=list.slice(offset,offset+vsize).map(([k,l])=>button('opt:'+k,sample(n,{...s,[tab]:k})+'<span>'+l+'</span>','tile '+(k===s[tab]?'active':''))).join('')
+ return list
+}
+function inspector(reset=false){
+ let r=$('#right'),y=reset?0:r.scrollTop,n=primary(),s=style(n),z=n.kind==='zone',edge=n.kind==='edge',e=over(n.id)
+ if(scope==='role')s=style(n,true)
+ const same=G.items.filter(a=>a.role===n.role),count=same.length
+ let title=chosen.length>1?'已选 '+chosen.length+' 项':n.label
+ let html=`<section><div class="title"><b title="${esc(title)}">${esc(title)}</b><span class="space"></span>${button('clone',ico('copy'),'','复制当前样式')+button('paste','粘贴','','粘贴同种图层的样式')+button('reset',ico('reset'),'','恢复所选范围的默认样式')}</div>
+ <div class="seg">${button('one',chosen.length>1?'所选图层':'仅此处',scope==='one'?'active':'')}${button('role','同类默认 · '+count,scope==='role'?'active':'')}</div>
+ <div id="sample"></div><div id="source"></div><button class="inline full" data-do="library">${ico('layers')} 我的样式 · ${S.swatches.length}　推荐 / 收藏</button>
+ ${scope==='role'?'<p class="rightnote">跨样图共用。已单独设置的属性优先，点「统一同类」可清除本图同类覆盖。</p>'+button('merge','统一本图同类','inline full'):''}
+ ${z?button('children','选择组内全部小模块','inline full'):''}
+ </section>`
+ if(edge)html+=`<section><div class="title"><b>连线</b></div>${swatch('线条', 'stroke',s.stroke)}${range('线宽','sw',s.sw,.5,5,.1)}${select('线型','line',s.line,{solid:'实线',dashed:'虚线',dotted:'点线',dashdot:'点划线'})}${select('端点','arrow',s.arrow,arrowTypes)}</section>`
+ else{
+ let extra=['prism','matrix','grid','double','sheet','stack','tube','beads','tab'].includes(s.shape)||['glass','fade'].includes(s.effect)
+ html+=`<section><div class="title"><b>${z?'分组背景':'实体配色'}</b><span class="space"></span>${button('palette','更换色系 ↗')}</div>
+ ${swatch(z?'背景色':'实体色','fill',s.fill)}${swatch('边框色','stroke',s.stroke)}${swatch('文字色','text',s.text)}
+ ${extra?swatch('亮面','top',s.top==='auto'?mix(s.fill,'#FFFFFF',.53):s.top,true)+swatch('暗面','side',s.side==='auto'?mix(s.fill,s.stroke,.49):s.side,true):''}
+ ${s.effect!=='flat'?swatch('特效色','accent',s.accent==='auto'?mix(s.stroke,'#122E44',.45):s.accent,true):''}
+ ${s.pattern!=='none'?swatch('纹理色','tint',s.tint==='auto'?mix(s.stroke,'#34495B',.28):s.tint,true):''}
+ ${range('不透明度','opacity',s.opacity,0,100)}</section>`
+ if(!z)html+=`<section><div class="title"><b>独立底衬</b><span class="space"></span>${check('显示底衬','back',s.back)}</div>${s.back?swatch('背景色','backFill',s.backFill)+swatch('轮廓色','backStroke',s.backStroke)+select('底衬形状','backShape',s.backShape,{round:'圆角',rect:'直角',bevel:'切角'})+select('底衬纹理','backPattern',s.backPattern,patterns)+range('不透明度','backOpacity',s.backOpacity,0,100)+range('外扩','pad',s.pad,0,12)+range('圆角','backRadius',s.backRadius,0,20)+range('线宽','backWidth',s.backWidth,0,4,.1):'<small>单独设定实体背后的底色与留白</small>'}</section>`
+ html+=`<section><div class="title"><b>形状与材质</b><span class="space"></span>${button('all','看图选择 ↗')}</div>
+ ${select('轮廓','shape',s.shape,z?zones:shapes)}${select('材质','effect',s.effect,effects)}${select('底纹','pattern',s.pattern,patterns)}
+ ${s.pattern!=='none'?range('纹理间隔','gap',s.gap,5,32):''}
+ ${select('描边','line',s.line,lines)}${range('线宽','sw',s.sw,0,4,.1)}
+ ${['round','ring','stack','tab','double','beads'].includes(s.shape)?range('圆角','radius',s.radius,0,26):''}
+ ${['stack','sheet','double','matrix','prism'].includes(s.shape)?range('厚度','depth',s.depth,2,20):''}</section>
+ <section><div class="title"><b>标注</b><span class="space"></span>${check('显示名称','showLabel',s.showLabel)}</div>${select('字体','font',s.font,Object.fromEntries(fontList.map(f=>[f,f])))}${range('图内字号','size',s.size,12,32,1)}<div class="line">${check('粗体','bold',s.bold)}${check('斜体','italic',s.italic)}${n.dims?check('保留维度','dims',s.dims):''}${n.formula&&n.inline?check('保留公式','formula',s.formula):''}</div>
+ ${z?select('标题位置','align',s.align,{start:'左',middle:'中',end:'右'}):''}
+ ${(n.formula&&n.inline)||n.dims?'<p class="rightnote">需同时开启全图对应标注。'+esc([n.dims,n.inline&&n.formula].filter(Boolean).join(' · '))+'</p>':''}</section>`
+ if(!z&&chosen.length===1&&scope==='one')html+=`<section><div class="title"><b>原始素材</b></div><small>${esc(doc().assets?.[n.id]?.name||'仅嵌入本节点 · PNG / JPG / WebP')}</small><div class="row">${button('asset','选择图片','inline')}${doc().assets?.[n.id]?button('remove','移除'):''}</div></section>`
+ }
+ r.innerHTML=html;sampleNow();r.scrollTop=y
+}
+function sampleNow(){
+ let n=primary(),s=style(n,scope==='role')
+ $('#sample').innerHTML=sample(n,s,true,false,true)
+ let source=scope==='role'?'同类样式':Object.keys(over(n.id)).length?'单独设置':'跟随默认'
+ $('#source').innerHTML=`<span title="${esc(n.id)}">${esc(roles[n.role][0]+' · '+n.id)}</span><span>${esc(n.style_key||source)}</span>`
+}
+function refresh(reset=false){
+ let n=primary()
+ $('#current').innerHTML=(G.sample?draw(G,false,true):ico('network'))+'<span><b>'+esc(G.name)+'</b><small>'+esc(G.sub)+'</small></span>'+ico('down')
+ $('#palette').innerHTML=strip(palettes[S.theme])+esc(palettes[S.theme][0])+ico('down')
+ $('[data-do="undo"]').disabled=!undo.length;$('[data-do="redo"]').disabled=!redo.length
+ renderTree();renderPaper();inspector(reset);shelf()
+}
+
+const safeId=id=>typeof id==='string'&&id.trim().length>0&&id.length<=240&&!/[\u0000-\u001f]/.test(id)&&!['__proto__','constructor','prototype','$links'].includes(id)
+const hash=s=>{let x=2166136261;for(let i=0;i<s.length;i++)x=Math.imul(x^s.charCodeAt(i),16777619);return (x>>>0).toString(16)}
+function adapt(input){
+ if(!input||!Array.isArray(input.nodes)||!input.nodes.length)throw Error('请导入带 nodes 数组的 model_graph.json。')
+ let nodes=copy(input.nodes),edges=copy(input.edges||[]),groups=copy(input.groups||[])
+ if(nodes.length+edges.length+groups.length>1500)throw Error('图层超过 1500 个，建议按模块拆分。')
+ let ids=new Set(),parent=new Map(),isBox=x=>Array.isArray(x)&&x.length===4&&x.every(Number.isFinite)&&Math.min(...x)>=0&&x[2]>=22&&x[3]>=20&&Math.max(...x)<1e5
+ const ordered=a=>a.sort((a,b)=>a[0]<b[0]?-1:a[0]===b[0]?0:1)
+ let identity=JSON.stringify([input.model_name||input.name,ordered(nodes.map(n=>[n.id,n.label,n.semantic_role,n.parent,n.stage,n.group])),ordered(groups.map(n=>[n.id,n.parent])),ordered(edges.map(n=>[n.id,n.src,n.dst,n.kind]))])
+ let g=graph('import-'+hash(identity),String(input.model_name||input.name||'自定义结构').slice(0,120),'我的模型',1060,340)
+ g.sample=false;g.formula=String(input.formula||'').slice(0,240)
+ if(input.macro_archetype)g.macro=validMacro.includes(input.macro_archetype)?input.macro_archetype:'serial_stages_lr'
+ else g.macro='serial_stages_lr'
+ let stages=new Map()
+ nodes=nodes.filter(n=>{if(n.semantic_role==='group_zone'){groups.push(n);return false}return true})
+ if(!nodes.length)throw Error('清单中没有可绘制的小模块。')
+ for(let n of nodes){
+ if(!n.parent&&(n.group||n.stage)){
+ let k=String(n.group||n.stage)
+ if(!groups.some(a=>a.id===k)){if(!stages.has(k))stages.set(k,{id:'group.'+k,label:k});n.parent=stages.get(k).id}else n.parent=k
+ }}
+ groups.push(...stages.values())
+ for(let n of [...nodes,...groups,...edges]){
+ if(!safeId(n.id)||ids.has(n.id))throw Error('每个分组、节点和连线需要独立的字符串 ID。异常项 '+String(n.id))
+ ids.add(n.id);if(n.parent)parent.set(n.id,n.parent)
+ }
+ let grp=new Set(groups.map(a=>a.id)),nm=new Set(nodes.map(n=>n.id))
+ for(let [id,p] of parent){let d=0;while(p){if(!grp.has(p)||p===id||++d>25)throw Error('请检查分组引用或层级循环 '+id);p=parent.get(p)}}
+ for(let n of nodes)if(!Object.hasOwn(roles,n.semantic_role)||edgeRoles.includes(n.semantic_role))throw Error('请设置正确的 semantic_role。未知角色 '+String(n.semantic_role))
+ for(let e of edges)if(!nm.has(e.src)||!nm.has(e.dst)||!edgeRoles.includes(e.kind))throw Error('连线端点或类型无效 '+e.id)
+ const layout=[...nodes,...groups].every(n=>isBox(n.bbox))&&edges.every(e=>Array.isArray(e.pts)&&e.pts.length>=2&&e.pts.every(p=>Array.isArray(p)&&p.length===2&&p.every(v=>Number.isFinite(v)&&v>=0&&v<1e5)))
+ const label=n=>String(n.label||n.id).slice(0,150),pa=a=>a.parent||''
+ function put(n,x,y,w,h){
+ g.node(n.id,label(n),n.semantic_role,x+w/2,y+h/2,w,h,pa(n),{dims:String(n.out_shape||'').slice(0,80),formula:String(n.formula||'').slice(0,100),inline:true,uncertain:n.status==='NEEDS_CONFIRM'})
+ }
+ if(layout){
+ let byparent=p=>groups.filter(a=>pa(a)===p).forEach(n=>{g.zone(n.id,label(n),...n.bbox,null,p);byparent(n.id)})
+ byparent('')
+ for(let n of nodes)put(n,...n.bbox)
+ }else{
+ g.card=true;g.sub='按分组排列 · 样式清单'
+ function lay(p='',x=16,y=16,w=1028){
+ let ns=nodes.filter(n=>pa(n)===p),cols=Math.max(1,Math.floor(w/191))
+ ns.forEach((n,i)=>put(n,x+i%cols*w/cols+18,y+Math.floor(i/cols)*115+12,w/cols-36,78))
+ y+=Math.ceil(ns.length/cols)*115
+ for(let n of groups.filter(n=>pa(n)===p)){
+ let z=g.zone(n.id,label(n),x,y,w,0,null,p)
+ z.h=Math.max(64,lay(n.id,x+12,y+55,w-24)-y+8);y+=z.h+15
+ }return y
+ }
+ let y=lay()
+ if(edges.length)g.notes.push([530,y+20,'Edge styles']);y+=40
+ edges.forEach((e,i)=>{let x=38+i%3*344,a=y+Math.floor(i/3)*64;e.pts=[[x,a+37],[x+286,a+37]];g.notes.push([x+143,a+14,short(e.src,13)+' → '+short(e.dst,13)])})
+ g.h=y+Math.ceil(edges.length/3)*64+10
+ }
+ for(let e of edges)g.link(e.src,e.dst,e.pts,e.kind,{id:e.id,note:layout&&e.label?String(e.label):''})
+ if(layout){g.w=0;g.h=0;for(let n of g.items)for(let [x,y] of n.pts||[[n.x+n.w,n.y+n.h]]){g.w=Math.max(g.w,x+22);g.h=Math.max(g.h,y+25)}}
+ for(let t of [...groups,...nodes,...edges])if(safeId(t.style_key))g.m.get(t.id).style_key=t.style_key
+ g.first=nodes[0].id
+ g.info=(layout?'按提供的坐标显示图形。':'未提供完整坐标，显示分组样式清单，连线在下方单独列出。')+'本工具不执行模型，请根据 forward 核实拓扑。'
+ return g
+}
+const short=(s,k)=>s.length<=k?s:s.slice(0,k-1)+'…'
+const validMacro=['unet_dual_column_callout','unet_classic_u','unet_horizontal_two_row','pyramid_multiscale','serial_stages_lr','dual_stream_parallel','module_dual_branch','module_cascade_residual','matrix_attention_flow','unrolled_temporal_ssm','diffusion_dual_trajectory','ablation_side_by_side']
+const proto={round:'op_box',prism:'tensor_prism',stack:'tensor_stack',sheet:'tensor_sheet',grid:'tensor_grid',matrix:'tensor_grid',beads:'channel_beads',oval:'math_circle',pill:'op_pill'}
+function v1(s,r){
+ if(edgeRoles.includes(r))return {color:s.stroke,dash:s.line==='solid'?null:dash(s.line),width_role:r==='main_flow'?'main':'aux',routing:'orthogonal'}
+ let sh={rect:'sharp_rect',bevel:'chamfer',double:'double_offset',hex:'hexagon',pill:'pill',prism:'sharp_rect'}
+ return {fill:s.fill,stroke:s.stroke,text_color:s.text,prototype:r==='group_zone'?'zone_panel':proto[s.shape]||'op_box',shape:sh[s.shape]||'rounded_rect',material:({inset:'inset',rise:'elevated',glass:'frosted',soft:'float',down:'float'})[s.effect]||'flat',pattern:['dots','grid','checker','hatch'].includes(s.pattern)?s.pattern:'none'}
+}
+function spec(globalOnly=false){
+ let p=S.global,r={},e={},d={},scale=p.width/(globalOnly?1190:G.w)*72/25.4
+ for(let role of Object.keys(roles)){
+ let s=style({role},true);d[role]=s
+ if(baseRole(role)===role)(edgeRoles.includes(role)?e:r)[role]=v1(s,role)
+ }
+ let labels={},resolved={},overrides={}
+ if(!globalOnly)for(let n of G.items){
+ labels[n.id]={kind:n.kind,role:n.role,parent:n.parent||null,label:n.label,style_key:n.style_key||null,...(n.src?{src:n.src,dst:n.dst}:{})}
+ resolved[n.id]=style(n)
+ if(Object.keys(over(n.id)).length)overrides[n.id]=over(n.id)
+ }
+ return {
+ schema_version:'diagram_spec.v1',
+ meta:{name:globalOnly?'Reusable style':G.name,venue_preset:'custom',target_print_width_mm:p.width,source_width_mm:p.width,vector_safe:p.print},
+ purpose:{kind:!globalOnly&&G.id==='u'?'overall_architecture':'module_detail'},
+ layout:{macro_archetype:globalOnly?'serial_stages_lr':G.macro},
+ style:{palette_name:palettes[S.theme][0],canvas_bg:p.canvas,ink_primary:p.ink,roles:r,edges:e,
+ typography:{latin_font:p.font,cjk_font:'SimSun',title_pt_145mm:+((p.size+2)*scale).toFixed(2),operator_pt_145mm:+(p.size*scale).toFixed(2)},
+ strokes_145mm:{node_outline_pt:+(1.45*scale).toFixed(3),main_arrow_pt:+(1.65*scale).toFixed(3)}},
+ content:{formulas_overall:p.formula?'bottom_only':'off',formulas_detail:p.formula?'both':'off',tensor_dims:p.dimensions?'all_paths':'none'},
+ module_style:{version:3,scope:globalOnly?'roles':'figure',graph_key:globalOnly?null:G.id,model:globalOnly?null:G.name,sample:globalOnly?null:G.sample,layout_hint_only:true,unit:'viewBox',reference_width:globalOnly?1190:G.w,
+ global:p,swatches:S.swatches,palette:S.theme,role_overrides:S.roles,defaults:d,objects:labels,overrides,resolved,asset_slots:globalOnly?{}:Object.fromEntries(Object.entries(doc().assets||{}).map(([k,v])=>[k,v.name]))}
+ }
+}
+const keymap={backShape:zones,backPattern:patterns,shape:{...shapes,...zones},effect:effects,pattern:patterns,line:lines,font:Object.fromEntries(fontList.map(f=>[f,1])),align:{start:1,middle:1,end:1},arrow:arrowTypes}
+function scrub(o,role=false){
+ let out={},b=base('conv_linear')
+ for(let [k,v] of Object.entries(o||{})){
+ if(!Object.hasOwn(b,k)&&k!=='arrow')continue
+ if(Object.hasOwn(keymap,k)){if(typeof v==='string'&&Object.hasOwn(keymap[k],v))out[k]=v}
+ else if(typeof b[k]==='number'&&Number.isFinite(v))out[k]=clamp(v,['size','gap'].includes(k)?5:0,(k==='opacity'||k==='backOpacity')?100:k==='sw'?5:36)
+ else if(typeof b[k]==='boolean'&&typeof v==='boolean')out[k]=v
+ else if(typeof b[k]==='string'&&(color(v)||(v==='auto'&&b[k]==='auto')))out[k]=v
+ }
+ return out
+}
+function cleanRoles(rs){return Object.fromEntries(Object.entries(rs||{}).filter(([k])=>Object.hasOwn(roles,k)).map(([k,v])=>[k,scrub(v)]))}
+function cleanGlobal(p={}){
+ let d=defaults().global
+ for(let k of ['canvas','ink'])if(color(p[k]))d[k]=p[k]
+ if(fontList.includes(p.font))d.font=p.font
+ if(p.width)d.width=clamp(p.width,60,420)
+ if(p.size)d.size=clamp(p.size,12,32)
+ for(let k of ['formula','dimensions','print'])if(typeof p[k]==='boolean')d[k]=p[k]
+ return d
+}
+function cleanOver(obj,index){return Object.fromEntries(Object.entries(obj||{}).filter(([k])=>index.has(k)).map(([k,v])=>[k,scrub(v)]))}
+function restore(o){
+ let r=defaults()
+ r.global=cleanGlobal(o.global);r.roles=cleanRoles(o.roles);r.swatches=cleanSwatches(o.swatches)
+ if(Number.isInteger(o.theme)&&palettes[o.theme])r.theme=o.theme
+ let gs=[...builtins]
+ if(o.custom){gs.push(adapt(o.custom));r.custom=o.custom}
+ if(gs.some(g=>g.id===o.active))r.active=o.active
+ for(let g of gs){
+ let d=o.edits?.[g.id];if(!d)continue
+ let assets={}
+ for(let [k,v] of Object.entries(d.assets||{}))if(g.m.get(k)?.kind==='node'&&typeof v.data==='string'&&/^data:image\/(png|webp|jpeg);base64,[\w+/=]+$/.test(v.data))assets[k]={name:String(v.name),data:v.data}
+ r.edits[g.id]={over:cleanOver(d.over,g.m),assets}
+ }
+ return r
+}
+function importData(o){
+ let msg='已载入工程'
+ if(o.v==='tu.yang/3'){
+ let fresh=restore(o);remember();S=fresh
+ }else if(o.nodes){
+ let g=adapt(o);remember();S.custom=o;S.active=g.id;msg=g.card?'已加载样式清单。未补画缺失的连线。':'已按提供的坐标加载模块'
+ }else if(o.schema_version==='diagram_spec.v1'&&o.style){
+ let a=o.module_style;remember()
+ if(a?.version===3){
+ S.global=cleanGlobal(a.global);S.roles=cleanRoles(a.role_overrides);S.swatches=cleanSwatches(a.swatches)
+ if(Number.isInteger(a.palette)&&palettes[a.palette])S.theme=a.palette
+ let target=a.graph_key===G.id&&a.model===G.name
+ if(target)ownDoc().over=cleanOver(a.overrides,G.m)
+ msg=target?'已恢复通用规则与逐项覆盖':'已应用通用规则。当前图保留单独设置。'
+ if(target&&Object.keys(a.asset_slots||{}).length){ownDoc().assets={};msg='样式不含原始素材，请重新关联或导入完整工程。'}
+ }else{
+ let rs={}
+ for(let [k,v] of Object.entries(o.style.roles||{})){
+ if(!Object.hasOwn(roles,k))continue
+ let a=({op_box:'round',tensor_prism:'prism',tensor_stack:'stack',tensor_grid:'grid',channel_beads:'beads',tensor_sheet:'sheet',math_circle:'oval',op_pill:'pill'})[v.prototype]
+ rs[k]=scrub({...v,text:v.text_color,shape:a==='round'||!a?({chamfer:'bevel',hexagon:'hex',pill:'pill',double_offset:'double',sharp_rect:'rect'})[v.shape]||'round':a,effect:({elevated:'rise',float:'soft',frosted:'glass',inset:'inset'})[v.material]||'flat'})
+ }
+ for(let [k,v] of Object.entries(o.style.edges||{}))if(edgeRoles.includes(k))rs[k]=scrub({stroke:v.color,line:v.dash?'dashed':'solid'})
+ S.roles=rs
+ for(let [k,v] of Object.entries({ink:o.style.ink_primary,canvas:o.style.canvas_bg}))if(color(v))S.global[k]=v
+ let f=fontList.find(f=>(o.style.typography?.latin_font||'').includes(f));if(f)S.global.font=f
+ msg='已映射 V2 基础角色样式。布局及外部素材不导入。'
+ }
+ }else throw Error('请使用 model_graph、diagram_spec 或本工作台保存的工程 JSON。')
+ loadG();refresh(true);toast(msg)
+}
+function promptText(globalOnly=false){
+ let p=S.global,o=spec(globalOnly).module_style
+ let fmt=s=>s.arrow?[s.stroke,s.line,s.arrow,s.sw].join(' / '):[s.fill,'描边 '+s.stroke,'字色 '+s.text,(shapes[s.shape]||zones[s.shape]),effects[s.effect],patterns[s.pattern],s.back?'底衬 '+s.backFill:'',s.font].filter(Boolean).join(' · ')
+ return [
+ '请用我一并提供的模型代码和结构清单生成可编辑科研结构图。先核实 forward 中的实际连接、条件分支、操作次序和张量维度。未确认处须标明，不把模块注册顺序当作连线。',
+ '配套文件为 '+(globalOnly?'style_spec.json':'diagram_spec.json')+'。请读取 module_style 的完整样式。结构来自模型代码，参考图只决定视觉表达。按可用空间排版，保持同类模块对齐，线不穿字，标注不得裁切。',
+ globalOnly||G.sample?'本文件用作通用外观规范。样图中的层名、公式、尺寸、颜色对应的模型含义都不能迁入新网络。仅在明确指向当前样图时应用该图的逐项设置。':'目标模型 '+G.name+'。请按 objects 的稳定 ID 和角色匹配；按 resolved[id] 逐项绘制。未匹配 ID 只采用角色默认值，并列出未匹配项。',
+ '优先级为单项覆盖 > 命名样式 > 精确角色 > 主题。组的背景、节点底衬、实体表面与文字互相独立。顶面或侧面为 auto 时分别以正面向白色混合 53% 或向描边混合 49%。',
+ '版面宽 '+p.width+' mm，画布 '+p.canvas+'，字体 '+p.font+'，图内基准字号 '+p.size+' / '+o.reference_width+' 图宽单位。'+(p.print?'特效用矢量叠层，不使用 SVG 滤镜。':'允许柔影滤镜。')+(p.formula?'只标代码可证实的简式。':'不显示公式。')+(p.dimensions?'标注已核实的张量尺寸。':'省略尺寸。'),
+ '输入与输出使用提供的对应原件。中间特征使用指定层真实导出数据，标明来源与变换。缺失时用抽象张量示意，并在图注说明。不得将示意伪装为测量结果。',
+ ...o.swatches.map(v=>'命名样式 '+v.key+' ｜ '+v.kind+' ｜ '+fmt(v.style)+'。只用于指定了同名 style_key 的对象。'),
+ '角色默认样式',...Object.entries(o.defaults).map(([k,v])=>k+' ｜ '+roles[k][0]+' ｜ '+fmt(v)),
+ ...Object.keys(o.overrides).map(id=>'单项 '+id+' '+o.objects[id].label+' '+JSON.stringify(o.overrides[id])),
+ ...Object.entries(o.asset_slots).map(([id,name])=>'素材 '+id+' ← '+name),
+ '保留可编辑文字与分组，给分组、节点、连线写入稳定 ID。导出 SVG 后逐项比对颜色、形状、尺寸和连线，再做成稿宽度预览。'
+ ].join('\n')
+}
+const graphPrompt='请阅读我提供的模型代码，输出一个 UTF-8 的 model_graph.json，供图样工作台指定每个模块的外观。不要生成配色。输入输出、池化、卷积、激活、特征图、拼接、乘加等各自使用独立稳定的字符串 id。顶层须有 model_name、groups、nodes、edges。groups 每项有 id、label、可选 parent（所属大组 ID）。nodes 每项有 id、label、parent、semantic_role，可选 out_shape、formula。semantic_role 取 '+Object.keys(roles).filter(k=>!edgeRoles.includes(k)&&k!=='group_zone').join(' / ')+'。edges 每项有独立 id、src、dst、kind，kind 取 '+edgeRoles.join(' / ')+'。所有 ID 全图唯一。按 forward 确认数据流，不得按注册顺序臆测连线。缺信息标记 status=NEEDS_CONFIRM。可省略坐标以展示分组清单。若需要原布局预览，已收藏的视觉样式可通过 style_key 指定。每个组和节点均给 bbox=[左,上,宽,高]，每条边均给 pts=[[x,y],…]，使用同一个绝对坐标系，建议总宽约 1100、节点高约 50、字体约 19。'
+function download(name,data,type='application/json'){
+ const url=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type})),a=document.createElement('a')
+ a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000)
+}
+function jsonOut(name,v){download(name+'.json',JSON.stringify(v,null,2))}
+async function output(fmt){
+ if(compare){compare=false;refresh()}
+ let svg=draw(),xml=new DOMParser().parseFromString(svg,'image/svg+xml')
+ if(xml.querySelector('parsererror')||[...xml.querySelectorAll('*')].some(n=>['d','points','x','y','width','height','transform','data-bbox','data-pts','font-size'].some(k=>/NaN|Infinity|undefined/.test(n.getAttribute(k)||''))))throw Error('导出检查发现 SVG 异常，请检查输入和尺寸。')
+ if(fmt==='svg')return download(G.card?'style_sheet.svg':'diagram.svg',svg,'image/svg+xml')
+ let root=xml.documentElement,w=2400,h=Math.round(root.viewBox.baseVal.height*w/root.viewBox.baseVal.width)
+ if(h>16000||h*w>44000000)throw Error('图片过长，请使用 SVG 或分组导出。')
+ root.setAttribute('width',w);root.setAttribute('height',h)
+ const img=new Image(),url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(xml)],{type:'image/svg+xml'}))
+ try{img.src=url;await img.decode();let a=document.createElement('canvas');a.width=w;a.height=h;a.getContext('2d').drawImage(img,0,0)
+ let blob=await new Promise(r=>a.toBlob(r,'image/png'))
+ if(!blob)throw Error('PNG 格式转换失败。')
+ download('preview_2400.png',blob)
+ }finally{URL.revokeObjectURL(url)}
+}
+
+function library(){
+ const n=primary(),items=S.swatches,look=style(n,scope==='role')
+ let entries=items.map((v,i)=>v.kind!==n.kind?'':`<div class="opt">${sample(n,v.style,true)}<b>${esc(v.key)}</b><small>${esc(roles[v.role][0])}</small><div class="row">${button('use:'+i,'应用','inline')+button('piece:'+i,'SVG')+button('forget:'+i,'删除')}</div></div>`).join('')
+ pop('我的样式',`<p>给当前外观起个名字，换模型后可以手动套用，也可以让绘图 Skill 在结构清单中写入相同的 <code>style_key</code>。收藏不包含原始图片。</p>
+ <div class="row"> <div class="libpic">${sample(n,look)}</div><input id="libkey" style="flex:1" maxlength="48" placeholder="例如　薄荷色特征图" aria-label="样式名称">${button('collect','收藏当前样式','primary')}</div>
+ <div class="rightnote" id="libinfo"></div><h3>${{zone:'分组样式',node:'小模块样式',edge:'连线样式'}[n.kind]}</h3>
+ <div class="grid">${entries||'<small>此类还没有收藏。</small>'}</div><h3>推荐组合</h3><p class="muted">点选后应用到当前选择，颜色、材质和外形仍可分别调整。</p><div class="grid">${recipeRow(n)}</div>`,button('piece:current','导出当前外形 SVG','inline')+button('style','下载通用配置','inline')+button('close','完成','primary'))
+}
+function cleanSwatches(v){
+ if(!Array.isArray(v))return []
+ let a=[]
+ for(let x of v){
+ if(!safeId(x.key)||a.some(t=>t.key===x.key)||!['node','zone','edge'].includes(x.kind)||!Object.hasOwn(roles,x.role))continue
+ if((edgeRoles.includes(x.role)?'edge':x.role==='group_zone'?'zone':'node')!==x.kind)continue
+ a.push({key:x.key,role:x.role,kind:x.kind,style:scrub(x.style)})
+ }
+ return a
+}
+function componentFile(entry){
+ let n=primary(),s=entry?{...base(entry.role),...entry.style}:style(n,scope==='role')
+ let w=entry?204:Math.max(48,n.w||180),h=entry?82:Math.max(44,n.h||70)
+ if(entry&&n.kind==='edge')h=68
+ let a={...n,x:18,y:18,w,h,caption:null,label:entry?'':n.label,inline:false,pts:[[18,18+h/2],[18+w,18+h/2]]}
+ const content=n.kind==='edge'?edge(a,s):body(a,s)
+ download('component.svg',begin(w+36,h+36,`<g id="component" data-style-key="${esc(entry?.key||n.id)}">${content}</g>`,`width="${w+36}" height="${h+36}"`),'image/svg+xml')
+}
+function styleCard(){
+ let list=[...Object.keys(roles).map(r=>({role:r,kind:edgeRoles.includes(r)?'edge':r==='group_zone'?'zone':'node',key:roles[r][0],style:style({role:r},true)})),...S.swatches]
+ let out='',h=Math.ceil(list.length/4)*150+40
+ list.forEach((a,i)=>{
+ let x=i%4*256,y=Math.floor(i/4)*150+22
+ const w=a.kind==='edge'?178:a.kind==='zone'?204:['matrix','grid','oval','sheet'].includes(a.style.shape)?75:a.style.shape==='beads'?39:138
+ const o={id:'item'+i,role:a.role,kind:a.kind,x:x+128-w/2,y:y+8,w,h:67,label:a.kind==='zone'?'Group':a.role==='math_op'?'+':a.role==='vector'?'':a.role==='matrix'?'K':a.role.includes('feature')?'X':a.role==='conv_linear'?'Conv':a.role==='pool'?'Max/Avg':a.kind==='edge'?'':a.kind==='node'?'Block':'',pts:[[x+40,y+59],[x+128,y+59],[x+128,y+27],[x+216,y+27]]}
+ let s={...base(a.role),...a.style}
+ out+=`<g id="sample-${i}" data-role="${a.role}" data-style-key="${esc(i<Object.keys(roles).length?'':a.key)}">${a.kind==='edge'?edge(o,s):body(o,s)}${txt(a.key,x+128,y+102,{size:18,font:'Microsoft YaHei',text:S.global.ink},232)}${txt(a.role,x+128,y+123,{size:16,font:'Consolas',text:S.global.ink},226)}</g>`
+ })
+ return begin(1024,h,`<rect width="1024" height="${h}" fill="${S.global.canvas}"/>`+out,`width="1024" height="${h}"`)
+}
+
+// These are optional building blocks, never automatic semantic assignments.
+const recipes=[
+ ['蓝灰轻描','conv_linear','#E5F1FA','#83A7C1','round','flat',{radius:6}],
+ ['杏色低浮','pool','#FCEBD0','#C69967','pill','down',{sw:1.05}],
+ ['紫藤门控','attention_gate','#EAE2F7','#A593BE','double','flat',{depth:5,radius:12}],
+ ['薄荷切片','feature_tensor','#C7E9DA','#619788','sheet','flat',{depth:12}],
+ ['冰蓝柱体','encoder_stage','#C3DFF2','#7F9EB4','prism','flat',{depth:11,side:'#90B8D4',top:'#E1F0FA'}],
+ ['暖杏柱体','decoder_stage','#FADDC1','#BC9575','prism','flat',{depth:11,side:'#DFB78F',top:'#FFF1E3'}],
+ ['浅海内嵌','conv_linear','#E5F3F1','#82ABA8','round','inset',{radius:10,sw:.85}],
+ ['莓红叠片','matrix','#F5D4D8','#BD8397','matrix','flat',{depth:10}],
+ ['靛蓝指示','key_fusion','#395F86','#264864','bevel','flat',{text:'#FFFFFF',sw:1.1}],
+ ['靛金双层','attention_gate','#FFEDB8','#BC9149','hex','flat',{back:true,backFill:'#E3E8FA',backStroke:'#9AA7C3',backShape:'bevel',pad:6}],
+ ['灰阶线稿','fixed_op','#FFFFFF','#455766','rect','flat',{sw:1.2,font:'Times New Roman'}],
+ ['序列编号','feature_tensor','#E4F0FA','#799EBA','rect','flat',{pattern:'number',tint:'#244968',showLabel:false,gap:13}],
+ ['雾蓝底板','group_zone','#EEF5FC','#94B3C9','round','flat',{line:'solid',radius:14}],
+ ['细虚线分组','group_zone','#FFFFFF','#77988B','round','flat',{line:'dashed',sw:1.45}],
+ ['薄荷页签','group_zone','#EFF8F4','#8AB19F','tab','flat',{line:'solid',side:'#CDE8DF'}],
+ ['淡杏无框','group_zone','#FEF1DF','#C58F63','round','flat',{line:'none',radius:20}],
+ ['双层卡片','group_zone','#F6F3FB','#A396BB','double','flat',{line:'solid',depth:7}],
+ ['技术网格','group_zone','#F7FAFC','#8EA9C2','bevel','flat',{pattern:'grid',tint:'#BCCDDD',gap:17,line:'solid'}],
+ ['主干实线','main_flow','#384F61','solid','arrow',1.8],
+ ['细虚线回路','residual','#657991','dashed','open',1.5],
+ ['青绿引导','semantic_guide','#258472','solid','arrow',1.7],
+ ['并联端点','shared_weight','#81739E','dotted','dot',1.6]
+]
+function readyLook(i){
+ const [key,role,f,b,shape,effect,extras]=recipes[i]
+ const edge=edgeRoles.includes(role)
+ const style={...base(role),...(edge?{stroke:f,line:b,arrow:shape,sw:effect}:{fill:f,stroke:b,shape,effect,...extras})}
+ return {key,role,kind:edge?'edge':role==='group_zone'?'zone':'node',style}
+}
+function recipeRow(n){
+ return recipes.map((_,i)=>{
+ const item=readyLook(i)
+ if(item.kind!==n.kind)return ''
+ let s=item.style,a=sample(n,s,true)
+ if(!s.showLabel)a=sample({...n,label:''},s,true)
+ return button('recipe:'+i,a+'<b>'+item.key+'</b>','opt')
+ }).join('')
+}
+
+const modal=$('#modal'),close=()=>{if(modal.open)modal.close()}
+function pop(name,content,foot='',width=740){
+ modal.style.width='min('+width+'px,94vw)'
+ modal.innerHTML=`<div class="dhead"><b>${name}</b><span class="space"></span>${button('close',ico('close'),'','关闭')}</div><div class="dbody">${content}</div>${foot?'<div class="dfoot">'+foot+'</div>':''}`
+ if(!modal.open)modal.showModal()
+ modal.scrollTop=0
+}
+function gallery(){
+ let a=[...builtins];if(S.custom)a.unshift(adapt(S.custom))
+ pop('切换样图',`<p>通用样式在样图间共用。单独调整和导入的图片只跟随各自的图层。</p><div class="grid two">${a.map(g=>button('to:'+g.id,(g.sample?draw(g,false,true):ico('network'))+'<b>'+esc(g.name)+'</b><small>'+esc(g.sub)+'</small>','opt '+(g.id===G.id?'on':''))).join('')}${button('graph',ico('network')+'<b>用自己的模型</b><small>让绘图 Skill 给出模块清单，导入后逐项修改。</small>','opt')}</div>`)
+}
+function palette(f=-1){
+ let list=['全部','柔雾','明彩','深海','自然','暖色','印刷','高对比']
+ pop('配色方案',`<p>换色系保留你单独指定的颜色。想让一个部件重新跟随主题，选中后点右上角的重置。</p><div class="flex">${list.map((l,i)=>button('family:'+(i-1),l,f===i-1?'active':'')).join('')}</div><br><div class="grid">${palettes.map((p,i)=>f<0||p[1]===f?button('theme:'+i,strip(p)+'<span>'+p[0]+'</span>','opt '+(S.theme===i?'on':'')):'').join('')}</div>`,button('clearColors','仅清除同类默认配色','inline')+button('close','完成','primary'))
+}
+function promptDialog(globalOnly=false){
+ pop('交给绘图模型',`<div class="seg">${button('prompt','这张图 · 逐项指定',!globalOnly?'active':'')}${button('universal','通用 · 只带角色样式',globalOnly?'active':'')}</div><p class="rightnote">提示词用于说明画法，精确属性在 JSON 中。请一起交给模型。其他网络建议选择通用版。</p><textarea id="prom" rows="14" readonly>${esc(promptText(globalOnly))}</textarea>`,button(globalOnly?'style':'spec','下载配套 JSON','inline')+button('copy','复制提示词','primary'))
+}
+function graphDialog(){
+ pop('接入自己的模型',`<p>① 将下面的话和源码交给负责结构的 Skill 或模型。</p><textarea id="prom" rows="6" readonly>${esc(graphPrompt+(S.swatches.length?' 当前可用 style_key 为 '+S.swatches.map(x=>x.key+'（'+x.kind+'）').join('、'):''))}</textarea><div class="row">${button('copy','复制要求','inline')}${button('demo','下载示例 JSON','inline')}</div><h3>② 导入模型的结构 JSON</h3><p>提供完整坐标时按原位置预览。没有坐标时按组排成样式清单，连线单列，仍可逐项调色。请核实所有分支和连接。</p><p>③ 选中图层改外观，再用「导出 → 单图配置」把结果交回绘图模型。每个工程保留一份自定义模型，换模型前可先保存工程。</p>`,button('save','保存当前工程')+button('import','选择 JSON','primary'))
+}
+function whole(){
+ let p=S.global
+ pop('全图设置',`<div id="whole">${swatch('纸张底色','canvas',p.canvas)}${swatch('默认文字','ink',p.ink)}${select('默认字体','font',p.font,Object.fromEntries(fontList.map(f=>[f,f])))}${range('基准字号','size',p.size,12,30)}${range('成稿宽度 (mm)','width',p.width,65,280)}<br>${check('显示现有公式','formula',p.formula)}<br>${check('显示已知尺寸与轴标注','dimensions',p.dimensions)}<br>${check('以矢量叠层模拟柔影，避免使用滤镜','print',p.print)}<p class="rightnote">成稿宽度调整实际印刷大小，保持图形比例。单独指定的文字设置优先。</p></div>`,button('globalReset','恢复全图默认')+button('close','完成','primary'),480)
+}
+function allOptions(){
+ let a=shelf()
+ pop('为 '+esc(primary().label)+' 选择'+tabs()[tab],'<div class="grid">'+a.map(([k,l])=>button('opt:'+k,sample(primary(),{...style(primary()),[tab]:k})+l,'tile '+(k===style(primary())[tab]?'active':''))).join('')+'</div>')
+}
+function exportDialog(){
+ let opt=(id,l,c)=>button(id,'<b>'+l+'</b><small>'+c+'</small>','opt')
+ pop('导出',`<h3>交给绘图 Skill</h3><div class="grid two">${opt('style','通用样式 · JSON','按角色复用，不含图层名、单项覆盖与素材。')}${opt('spec','单图配置 · JSON','保留分组、ID、单项设置与最终样式。图片只存名称。')}${opt('prompt','绘图提示词','复制给 Gemini 或其他模型。')}${opt('card','通用样张 · SVG','按角色展示已设定的外观。')}</div><h3>当前画面</h3><div class="grid two">${opt('svg','可编辑 SVG',G.card?'分组样式清单，非推断拓扑。':'不含选中框，嵌入已关联的图片。')}${opt('png','预览 PNG','宽 2400 px，按画布比例导出。')}</div><p class="rightnote">${esc(G.info||'内置示意仅用于比较样式。正式绘图请以实际代码核实结构。')}</p>`,button('save','保存完整工程','inline')+button('close','完成','primary'))
+}
+function help(){
+ pop('图样 · 模块样式工作台',`<h3>按图层控制外观</h3><p>左侧或画面中点选模块，按 Shift 多选同种图层。选分组空白处调整大框。点「显示底衬」给小模块增加独立背景。下方切换外形、材质和底纹，「全部」可看完整候选。</p><h3>换模型也能用</h3><p>「仅此处」按 ID 保存。选「同类默认」可改所有样图中这种角色的共用规则。单独设置优先，蓝点标出例外。用「对照」可暂时隐藏单独样式。</p><h3>保留修改</h3><p>Ctrl+Z 撤销，Ctrl+Y 重做。浏览器在本机暂存，切换设备前请先保存工程。支持导入工程、V2 基础样式、通用或单图样式、模型结构 JSON。离线运行，不上传图片。</p><h3>当前样图</h3><p>${esc(G.info||G.sub)} 编号格、网格与向量仅示意结构和外观，不能用作实测特征。</p>`,button('graph','接入自己的模型','inline')+button('close','知道了','primary'))
+}
+function setValue(k,v,live=false){
+ if($('#whole')&&modal.open){remember('global:'+k);S.global[k]=v}
+ else edit({[k]:v},k+scope+chosen.join('|'))
+ if(live){sampleNow();renderPaper();shelf();renderTree();$('[data-do=undo]').disabled=false}
+ else refresh()
+}
+const demoGraph={model_name:'Image block',groups:[{id:'unit',label:'Feature extraction',bbox:[160,28,566,182]}],nodes:[
+ {id:'x',label:'X',bbox:[36,89,68,98],semantic_role:'input_output'},
+ {id:'conv',label:'Conv 3×3',bbox:[203,105,145,66],parent:'unit',semantic_role:'conv_linear'},
+ {id:'norm',label:'Norm',bbox:[406,105,106,66],parent:'unit',semantic_role:'norm'},
+ {id:'act',label:'ReLU',bbox:[570,105,110,66],parent:'unit',semantic_role:'act'},
+ {id:'y',label:'Y',bbox:[788,89,68,98],semantic_role:'input_output'}],
+ edges:['x','conv','norm','act'].map((id,i)=>({id:'e'+i,src:id,dst:['conv','norm','act','y'][i],kind:'main_flow',pts:[[[104,138],[203,138]],[[348,138],[406,138]],[[512,138],[570,138]],[[680,138],[788,138]]][i]}))}
+async function action(raw){
+ let [a,...arg]=raw.split(':'),b=arg.join(':'),n=primary(),kind=n.kind,all=G.items.filter(x=>x.role===n.role)
+ if(compare&&['save','prompt','export','universal','spec','style','card'].includes(a)){compare=false;refresh()}
+ switch(a){
+ case 'sidebar':case 'inspector':document.body.classList.toggle(a);break
+ case 'save':jsonOut('studio_project',S);break
+ case 'spec':jsonOut('diagram_spec',spec());break
+ case 'style':jsonOut('style_spec',spec(true));break
+ case 'card':download('style_card.svg',styleCard(),'image/svg+xml');break
+ case 'demo':jsonOut('model_graph',demoGraph);break
+ case 'import':close();$('#load').click();break
+ case 'asset':$('#pic').click();break
+ case 'remove':remember();delete ownDoc().assets[n.id];refresh();break
+ case 'svg':case 'png':await output(a);break
+ case 'export':exportDialog();break
+ case 'undo':case 'redo':goUndo(a==='undo');break
+ case 'help':help();break
+ case 'gallery':gallery();break
+ case 'library':library();break
+ case 'recipe':{const preset=readyLook(+b);scope='one';edit(preset.style);close();refresh();break}
+ case 'collect':{
+ let k=$('#libkey').value.trim()
+ if(!safeId(k)||S.swatches.some(x=>x.key===k)){$('#libinfo').textContent='请填写未重复的样式名称。';break}
+ let s=style(n,scope==='role')
+ remember();S.swatches.push({key:k,role:n.role,kind,style:s});refresh();library();break}
+ case 'use':scope='one';edit(S.swatches[+b].style);close();refresh();break
+ case 'forget':remember();S.swatches.splice(+b,1);refresh();library();break
+ case 'piece':componentFile(b==='current'?null:S.swatches[+b]);break
+ case 'graph':graphDialog();break
+ case 'universal':case 'prompt':promptDialog(a==='universal');break
+ case 'copy':{
+ let t=$('#prom');t.focus();t.select()
+ try{await navigator.clipboard.writeText(t.value)}catch{if(!document.execCommand('copy')){modal.querySelector('[data-do=copy]').textContent='请按 Ctrl+C';break}}
+ let el=modal.querySelector('[data-do=copy]');if(el)el.textContent='已复制';break}
+ case 'palette':palette();break
+ case 'family':palette(+b);break
+ case 'close':close();break
+ case 'theme':remember();S.theme=+b;close();refresh();break
+ case 'global':whole();break
+ case 'globalReset':remember();S.global=defaults().global;refresh();whole();break
+ case 'clearColors':remember();for(let v of Object.values(S.roles))for(let k of ['fill','text','stroke','top','side','accent','tint','backFill','backStroke'])delete v[k]
+ close();refresh();break
+ case 'to':remember();S.active=b;close();loadG();refresh(true);break
+ case 'one':case 'role':scope=a;if(a==='role')chosen=[n.id];refresh();break
+ case 'merge':remember();for(let m of all)delete ownDoc().over[m.id];refresh();toast('已清除本图该类的单独设置，可撤销');break
+ case 'reset':remember();if(scope==='role')delete S.roles[n.role];else for(let id of chosen)delete ownDoc().over[id];refresh();break
+ case 'children':{
+ let kids=G.items.filter(m=>{if(m.kind!=='node')return false;while(m.parent){if(m.parent===n.id)return true;m=G.m.get(m.parent)}return false})
+ if(!kids.length)return toast('没有可选子项')
+ chosen=kids.map(k=>k.id);scope='one';refresh(true);break}
+ case 'clone':clip={kind,s:copy(style(n,scope==='role'))};toast('样式已复制，选中其他图层后点粘贴');break
+ case 'paste':if(!clip||clip.kind!==kind)return toast('请先复制同种图层的样式')
+ edit(clip.s);refresh();break
+ case 'color':setValue(arg[0],arg[1]);if(modal.open&&$('#whole'))whole();break
+ case 'auto':setValue(b,'auto');break
+ case 'toggle':folded.has(b)?folded.delete(b):folded.add(b);renderTree();break
+ case 'fold':folded=folded.size?new Set():new Set([...G.items.filter(n=>n.kind==='zone').map(n=>n.id),'$links']);renderTree();break
+ case 'tab':tab=b;offset=0;shelf();break
+ case 'all':allOptions();break
+ case 'opt':{let list=shelf();offset=Math.max(0,Math.floor(list.findIndex(o=>o[0]===b)/vsize))*vsize;close();setValue(tab,b);break}
+ case 'next':case 'prev':{let count=Math.ceil(shelf().length/vsize);offset=((offset/vsize+count+(a==='next'?1:-1))%count)*vsize;shelf();break}
+ case 'focus':document.body.classList.toggle('focus');sizePaper();break
+ case 'compare':compare=!compare;refresh();break
+ case 'plus':case 'minus':case 'fit':zoom=a==='fit'?1:clamp(zoom*(a==='plus'?1.25:.8),.5,12);sizePaper();break
+ }
+}
+function inputChange(t,live){
+ let k=t.dataset.key
+ if(!k||!t.matches('input,select'))return
+ if(live&&!['range','color'].includes(t.type))return
+ let val=t.type==='checkbox'?t.checked:t.type==='range'?+t.value:t.value
+ if(t.type==='text'||t.type==='color'){
+ if(!val.startsWith('#'))val='#'+val
+ if(/^#[A-Fa-f\d]{3}$/.test(val))val='#'+val.slice(1).split('').map(c=>c+c).join('')
+ if(!color(val)){toast('请填入合法的 HEX 色值');refresh();return}
+ val=val.toUpperCase();t.parentElement.querySelectorAll('input').forEach(i=>i.value=val)
+ }
+ if(t.type==='range')t.nextElementSibling.textContent=val
+ setValue(k,val,live)
+}
+function bad(e){if(modal.open)alert(e.message||String(e));else toast(e.message||String(e))}
+document.addEventListener('click',e=>{
+ let el=e.target.closest('[data-do],[data-hit],[data-pick]')
+ if(el?.dataset.do)action(el.dataset.do).catch(bad)
+ else if(el){pick(el.dataset.hit||el.dataset.pick,e.shiftKey||e.ctrlKey);if(innerWidth<811&&el.dataset.pick)document.body.classList.remove('sidebar')}
+ else if(e.target===modal){let b=modal.getBoundingClientRect();if(e.clientX<b.left||e.clientY<b.top||e.clientX>b.right||e.clientY>b.bottom)close()}
+})
+document.addEventListener('input',e=>inputChange(e.target,true))
+document.addEventListener('change',e=>inputChange(e.target,false))
+$('#search').oninput=renderTree
+$('#load').onchange=async e=>{try{let f=e.target.files[0];if(!f)return;if(f.size>70e6)throw Error('文件过大，请压缩工程素材。')
+ importData(JSON.parse((await f.text()).replace(/^\uFEFF/,'')))}catch(err){bad(err)}finally{e.target.value=''}}
+$('#pic').onchange=async e=>{
+ let f=e.target.files[0];if(!f)return
+ try{
+ if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>8e6)throw Error('请使用 8 MB 以内的 PNG、JPG 或 WebP 文件。')
+ let id=primary().id
+ let data=await new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(f)})
+ let img=new Image();img.src=data;await img.decode()
+ remember();ownDoc().assets[id]={name:f.name,data};refresh()
+ }catch(err){bad(err)}finally{e.target.value=''}
+}
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')document.body.classList.remove('focus','sidebar','inspector')
+ if(modal.open||e.target.matches('input,textarea,select'))return
+ if(e.ctrlKey||e.metaKey){let op={z:e.shiftKey?'redo':'undo',y:'redo',s:'save'}[e.key.toLowerCase()];if(op){e.preventDefault();action(op)}}
+})
+$$('[data-ico]').forEach(t=>t.insertAdjacentHTML('afterbegin',ico(t.dataset.ico)))
+try{let prev=JSON.parse(localStorage.getItem('tuyang.style.v3'));if(prev?.v===S.v)S=restore(prev)}catch{}
+loadG();refresh()
+new ResizeObserver(sizePaper).observe($('#pad'))
+
+</script></body></html>

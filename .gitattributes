@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+index.html linguist-generated=true
+使用指南.html linguist-generated=true
+skills/module-style-bridge/assets/studio.html linguist-generated=true
+示例/*.svg linguist-generated=true

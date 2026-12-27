@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src data: blob:;style-src 'unsafe-inline';script-src 'unsafe-inline';font-src data:">
+<title>图样 · 模块样式工作台</title><style>/* CSS */</style></head>
+<body>
+<header>
+ <div class="brand"><svg width="32" height="32" viewBox="0 0 32 32"><path fill="#1b5980" d="M2 19 16 12 30 19 30 23 16 30 2 23Z"/><path fill="#7bacc9" stroke="white" stroke-width="1.5" d="M2 14 16 7 30 14 30 18 16 25 2 18Z"/><path fill="#b3e3d4" stroke="#1b5980" stroke-width="1.4" d="M2 10 16 3 30 10 16 17Z"/></svg>图样 <span>Studio</span></div>
+ <div class="headtools"><button data-do="sidebar" class="mobile" title="图层" data-ico="layers"></button><button data-do="import" data-ico="upload">导入</button><button data-do="save" data-ico="save">保存工程</button><i></i><button title="撤销 Ctrl+Z" data-do="undo" data-ico="undo"></button><button title="重做 Ctrl+Y" data-do="redo" data-ico="redo"></button></div>
+ <div class="righttools"><span id="saved"></span><button title="使用说明" data-do="help" data-ico="help"></button><button data-do="prompt" data-ico="copy">提示词</button><button class="primary" data-do="export" data-ico="export">导出</button></div>
+</header>
+<main>
+ <aside id="left">
+ <div class="headrow"><b>样图</b><button data-do="gallery">全部样图 <span>↗</span></button></div>
+ <button id="current" data-do="gallery"></button>
+ <div class="headrow treehd"><b>图层</b><span class="muted" id="cnt"></span><button data-do="fold" title="展开或收起全部" data-ico="fold"></button></div>
+ <label class="search"><span data-ico="search"></span><input placeholder="查找模块或 ID" id="search"></label>
+ <div id="tree"></div>
+ <button class="bottom" data-do="graph" data-ico="network">接入自己的模型</button>
+ </aside>
+ <section id="center">
+  <div class="stagebar"><button id="palette" data-do="palette"></button><button data-do="global" data-ico="font" title="全图字体与画布">全图</button><div style="flex:1"></div><button data-do="compare" data-ico="compare" title="暂时隐藏本图的单独设置">对照</button><i></i><button data-do="minus" data-ico="minus" title="缩小"></button><button id="zoom" data-do="fit" title="适应窗口"></button><button data-do="plus" data-ico="plus" title="放大"></button><button data-do="focus" data-ico="focus" title="专注预览 Esc 返回"></button></div>
+  <div id="pad"><div id="paper"></div></div>
+  <div id="hints"></div>
+  <section id="shelf"><div id="tabs"></div><div id="variations"></div></section>
+ </section>
+ <aside id="right"></aside>
+</main>
+<div id="mobilebar"><button data-do="sidebar">图层</button><button data-do="inspector">样式设置</button><button data-do="palette">配色</button><button data-do="prompt">提示词</button></div>
+<dialog id="modal"></dialog><div id="toast" role="status"></div>
+<input type="file" id="load" accept=".json" hidden><input type="file" id="pic" accept="image/png,image/jpeg,image/webp" hidden>
+<script>
+'use strict';
+// PALETTES
+// MODEL
+// RENDER
+// APP
+// IO
+// LIBRARY
+// PRESETS
+// START
+</script></body></html>

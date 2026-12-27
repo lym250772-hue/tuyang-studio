@@ -1,0 +1,4 @@
+# Optional tools for developers. The web app itself has no dependencies.
+playwright>=1.40,<2
+Pillow>=10
+Markdown>=3.5,<4

@@ -1,0 +1,141 @@
+{
+  "model_name": "Image block",
+  "groups": [
+    {
+      "id": "unit",
+      "label": "Feature extraction",
+      "bbox": [
+        160,
+        28,
+        566,
+        182
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "x",
+      "label": "X",
+      "bbox": [
+        36,
+        89,
+        68,
+        98
+      ],
+      "semantic_role": "input_output"
+    },
+    {
+      "id": "conv",
+      "label": "Conv 3×3",
+      "bbox": [
+        203,
+        105,
+        145,
+        66
+      ],
+      "parent": "unit",
+      "semantic_role": "conv_linear"
+    },
+    {
+      "id": "norm",
+      "label": "Norm",
+      "bbox": [
+        406,
+        105,
+        106,
+        66
+      ],
+      "parent": "unit",
+      "semantic_role": "norm"
+    },
+    {
+      "id": "act",
+      "label": "ReLU",
+      "bbox": [
+        570,
+        105,
+        110,
+        66
+      ],
+      "parent": "unit",
+      "semantic_role": "act"
+    },
+    {
+      "id": "y",
+      "label": "Y",
+      "bbox": [
+        788,
+        89,
+        68,
+        98
+      ],
+      "semantic_role": "input_output"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "src": "x",
+      "dst": "conv",
+      "kind": "main_flow",
+      "pts": [
+        [
+          104,
+          138
+        ],
+        [
+          203,
+          138
+        ]
+      ]
+    },
+    {
+      "id": "e1",
+      "src": "conv",
+      "dst": "norm",
+      "kind": "main_flow",
+      "pts": [
+        [
+          348,
+          138
+        ],
+        [
+          406,
+          138
+        ]
+      ]
+    },
+    {
+      "id": "e2",
+      "src": "norm",
+      "dst": "act",
+      "kind": "main_flow",
+      "pts": [
+        [
+          512,
+          138
+        ],
+        [
+          570,
+          138
+        ]
+      ]
+    },
+    {
+      "id": "e3",
+      "src": "act",
+      "dst": "y",
+      "kind": "main_flow",
+      "pts": [
+        [
+          680,
+          138
+        ],
+        [
+          788,
+          138
+        ]
+      ]
+    }
+  ]
+}
